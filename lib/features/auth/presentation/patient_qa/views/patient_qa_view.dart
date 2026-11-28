@@ -22,6 +22,7 @@ import '../widgets/qa_specify_input_field.dart';
 /// - Step 4: Medications question (Figma Frame 1:1485)
 /// - Step 5: Chronic diseases question (Figma Frame 1:1458)
 /// - Step 6: Marital status question (Figma Frame 1:1538)
+/// - Step 7: Family genetic diseases question (Figma Frame 1:1563)
 class PatientQaView extends StatefulWidget {
   final VoidCallback? onNextPressed;
   final VoidCallback? onSkipPressed;
@@ -33,6 +34,7 @@ class PatientQaView extends StatefulWidget {
   final String? initialChronicDiseasesStatus;
   final String? initialChronicDiseasesText;
   final String? initialMaritalStatus;
+  final String? initialFamilyGeneticHistory;
   final int initialStep;
 
   const PatientQaView({
@@ -47,6 +49,7 @@ class PatientQaView extends StatefulWidget {
     this.initialChronicDiseasesStatus,
     this.initialChronicDiseasesText,
     this.initialMaritalStatus,
+    this.initialFamilyGeneticHistory,
     this.initialStep = 1,
   });
 
@@ -65,6 +68,7 @@ class _PatientQaViewState extends State<PatientQaView> {
   String? _hasChronicDiseases;
   late final TextEditingController _chronicDiseasesController;
   String? _selectedMaritalStatus;
+  String? _familyGeneticHistory;
 
   @override
   void initState() {
@@ -80,6 +84,7 @@ class _PatientQaViewState extends State<PatientQaView> {
     _chronicDiseasesController =
         TextEditingController(text: widget.initialChronicDiseasesText);
     _selectedMaritalStatus = widget.initialMaritalStatus;
+    _familyGeneticHistory = widget.initialFamilyGeneticHistory;
   }
 
   @override
@@ -146,6 +151,16 @@ class _PatientQaViewState extends State<PatientQaView> {
     });
   }
 
+  void _selectFamilyGeneticHistory(String status) {
+    setState(() {
+      if (_familyGeneticHistory == status) {
+        _familyGeneticHistory = null;
+      } else {
+        _familyGeneticHistory = status;
+      }
+    });
+  }
+
   void _onNext() {
     if (_currentStep == 1) {
       if (_selectedGender == null) return;
@@ -182,6 +197,11 @@ class _PatientQaViewState extends State<PatientQaView> {
       });
     } else if (_currentStep == 6) {
       if (_selectedMaritalStatus == null) return;
+      setState(() {
+        _currentStep = 7;
+      });
+    } else if (_currentStep == 7) {
+      if (_familyGeneticHistory == null) return;
 
       if (widget.onNextPressed != null) {
         widget.onNextPressed!();
@@ -189,7 +209,7 @@ class _PatientQaViewState extends State<PatientQaView> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications, Chronic: $_hasChronicDiseases, Married: $_selectedMaritalStatus',
+              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications, Chronic: $_hasChronicDiseases, Married: $_selectedMaritalStatus, Family History: $_familyGeneticHistory',
             ),
             duration: const Duration(seconds: 2),
           ),
@@ -237,6 +257,8 @@ class _PatientQaViewState extends State<PatientQaView> {
       return _hasChronicDiseases != null;
     } else if (_currentStep == 6) {
       return _selectedMaritalStatus != null;
+    } else if (_currentStep == 7) {
+      return _familyGeneticHistory != null;
     }
     return false;
   }
@@ -254,8 +276,10 @@ class _PatientQaViewState extends State<PatientQaView> {
       case 5:
         return AppAssets.icActivity;
       case 6:
-      default:
         return AppAssets.icWedding;
+      case 7:
+      default:
+        return AppAssets.icDna;
     }
   }
 
@@ -303,12 +327,12 @@ class _PatientQaViewState extends State<PatientQaView> {
 
                           const SizedBox(height: 8),
 
-                          // 2. Section Header (Figma Frame 1:1257, 1:1434, 1:1489, 1:1462 & 1:1542)
+                          // 2. Section Header (Figma Frame 1:1257, 1:1434, 1:1489, 1:1462, 1:1542 & 1:1567)
                           const PatientQaHeader(),
 
                           const SizedBox(height: 22),
 
-                          // 3. Step Progress Bar (Step 1..6 of 8)
+                          // 3. Step Progress Bar (Step 1..7 of 8)
                           PatientQaProgressBar(
                             currentStep: _currentStep,
                             totalSteps: 8,
@@ -571,6 +595,48 @@ class _PatientQaViewState extends State<PatientQaView> {
                                   AppStrings.preferNotToSay,
                               onTap: () => _selectMaritalStatus(
                                   AppStrings.preferNotToSay),
+                            ),
+                          ] else if (_currentStep == 7) ...[
+                            Text(
+                              AppStrings.familyGeneticHistory,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              AppStrings.familyGeneticHistoryGuidance,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w300,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            QaChoiceCard(
+                              label: AppStrings.smokeYes,
+                              isSelected: _familyGeneticHistory ==
+                                  AppStrings.smokeYes,
+                              onTap: () => _selectFamilyGeneticHistory(
+                                  AppStrings.smokeYes),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.smokeNo,
+                              isSelected:
+                                  _familyGeneticHistory == AppStrings.smokeNo,
+                              onTap: () => _selectFamilyGeneticHistory(
+                                  AppStrings.smokeNo),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.notSure,
+                              isSelected:
+                                  _familyGeneticHistory == AppStrings.notSure,
+                              onTap: () => _selectFamilyGeneticHistory(
+                                  AppStrings.notSure),
                             ),
                           ],
 

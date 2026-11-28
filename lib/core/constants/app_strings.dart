@@ -98,6 +98,11 @@ abstract class AppStrings {
       'Such as diabetes, hypertension, heart disease, asthma, etc.';
   static const String areYouMarried = 'Are you married?';
   static const String preferNotToSay = 'Prefer Not To Say';
+  static const String familyGeneticHistory =
+      'Is there a family history of genetic diseases?';
+  static const String familyGeneticHistoryGuidance =
+      'Such as cancer, diabetes, heart disease, etc.';
+  static const String notSure = 'Not Sure';
   static const String skipQuestions = 'Skip Questions';
 
   // Forgot Password Screen (Figma Frame 1:1085)

@@ -23,6 +23,7 @@ void main() {
     String? initialChronicDiseasesStatus,
     String? initialChronicDiseasesText,
     String? initialMaritalStatus,
+    String? initialFamilyGeneticHistory,
     int initialStep = 1,
   }) {
     return MaterialApp(
@@ -37,6 +38,7 @@ void main() {
         initialChronicDiseasesStatus: initialChronicDiseasesStatus,
         initialChronicDiseasesText: initialChronicDiseasesText,
         initialMaritalStatus: initialMaritalStatus,
+        initialFamilyGeneticHistory: initialFamilyGeneticHistory,
         initialStep: initialStep,
       ),
     );
@@ -348,15 +350,13 @@ void main() {
   });
 
   testWidgets(
-      'PatientQaView Step 6 renders marital choices matching Frame 1:1538 and completes',
+      'PatientQaView Step 6 renders marital choices and advances to Step 7',
       (tester) async {
     setStandardPhoneViewport(tester);
-    bool nextInvoked = false;
 
     await tester.pumpWidget(
       buildTestWidget(
         initialStep: 6,
-        onNextPressed: () => nextInvoked = true,
       ),
     );
     await tester.pumpAndSettle();
@@ -381,10 +381,12 @@ void main() {
     button = tester.widget<CustomButton>(find.byType(CustomButton));
     expect(button.backgroundColor, AppColors.primaryBlue);
 
-    // 5. Tap Next -> triggers completion callback
+    // 5. Tap Next -> advances to Step 7
     await tester.tap(find.byType(CustomButton));
     await tester.pumpAndSettle();
-    expect(nextInvoked, isTrue);
+
+    expect(find.text(AppStrings.familyGeneticHistory), findsOneWidget);
+    expect(find.text(AppStrings.familyGeneticHistoryGuidance), findsOneWidget);
   });
 
   testWidgets('Back button on Step 6 navigates back to Step 5', (tester) async {
@@ -400,5 +402,61 @@ void main() {
 
     // Should return to Step 5
     expect(find.text(AppStrings.doYouHaveChronicDiseases), findsOneWidget);
+  });
+
+  testWidgets(
+      'PatientQaView Step 7 renders genetic diseases choices matching Frame 1:1563 and completes',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+    bool nextInvoked = false;
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 7,
+        onNextPressed: () => nextInvoked = true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 1. Title & Guidance
+    expect(find.text(AppStrings.familyGeneticHistory), findsOneWidget);
+    expect(find.text(AppStrings.familyGeneticHistoryGuidance), findsOneWidget);
+
+    // 2. Choices: Yes, No, Not Sure
+    expect(find.byType(QaChoiceCard), findsNWidgets(3));
+    expect(find.text(AppStrings.smokeYes), findsOneWidget);
+    expect(find.text(AppStrings.smokeNo), findsOneWidget);
+    expect(find.text(AppStrings.notSure), findsOneWidget);
+
+    // 3. Next button initially disabled
+    var button = tester.widget<CustomButton>(find.byType(CustomButton));
+    expect(button.backgroundColor, AppColors.disabledButton);
+
+    // 4. Select "Not Sure"
+    await tester.tap(find.text(AppStrings.notSure));
+    await tester.pumpAndSettle();
+
+    button = tester.widget<CustomButton>(find.byType(CustomButton));
+    expect(button.backgroundColor, AppColors.primaryBlue);
+
+    // 5. Tap Next -> triggers completion callback
+    await tester.tap(find.byType(CustomButton));
+    await tester.pumpAndSettle();
+    expect(nextInvoked, isTrue);
+  });
+
+  testWidgets('Back button on Step 7 navigates back to Step 6', (tester) async {
+    setStandardPhoneViewport(tester);
+    await tester.pumpWidget(buildTestWidget(initialStep: 7));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.familyGeneticHistory), findsOneWidget);
+
+    // Tap back button
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+
+    // Should return to Step 6
+    expect(find.text(AppStrings.areYouMarried), findsOneWidget);
   });
 }

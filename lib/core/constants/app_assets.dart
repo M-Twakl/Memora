@@ -19,6 +19,7 @@ abstract class AppAssets {
   static const String icPill = '$iconsPath/ic_pill.svg';
   static const String icActivity = '$iconsPath/ic_activity.svg';
   static const String icWedding = '$iconsPath/ic_wedding.svg';
+  static const String icDna = '$iconsPath/ic_dna.svg';
 
   // Auth & Login Icons
   static const String icIdCard = '$iconsPath/ic_id_card.svg';
