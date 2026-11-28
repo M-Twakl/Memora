@@ -5,6 +5,7 @@ import 'package:memora/features/auth/presentation/forgot_password/views/forgot_p
 import 'package:memora/features/auth/presentation/forgot_password/views/new_password_view.dart';
 import 'package:memora/features/auth/presentation/gateway/views/auth_gateway_view.dart';
 import 'package:memora/features/auth/presentation/login/views/login_view.dart';
+import 'package:memora/features/auth/presentation/patient_qa/views/patient_qa_view.dart';
 import 'package:memora/features/auth/presentation/persona/views/persona_view.dart';
 import 'package:memora/features/auth/presentation/register/views/register_view.dart';
 import 'package:memora/features/auth/presentation/shared/views/auth_done_view.dart';
@@ -75,6 +76,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.persona,
         builder: (context, state) => const PersonaView(),
+      ),
+      GoRoute(
+        path: AppRoutes.patientQa,
+        builder: (context, state) => const PatientQaView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

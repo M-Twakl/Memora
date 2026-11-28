@@ -21,6 +21,28 @@ void main() {
     });
   });
 
+  group('AppValidators - Age', () {
+    test('Empty, null, or whitespace returns invalidAgeError', () {
+      expect(AppValidators.validateAge(null), AppStrings.invalidAgeError);
+      expect(AppValidators.validateAge(''), AppStrings.invalidAgeError);
+      expect(AppValidators.validateAge('   '), AppStrings.invalidAgeError);
+    });
+
+    test('Negative numbers, zero, or non-numeric strings return invalidAgeError', () {
+      expect(AppValidators.validateAge('-2'), AppStrings.invalidAgeError);
+      expect(AppValidators.validateAge('0'), AppStrings.invalidAgeError);
+      expect(AppValidators.validateAge('abc'), AppStrings.invalidAgeError);
+      expect(AppValidators.validateAge('28.5'), AppStrings.invalidAgeError);
+      expect(AppValidators.validateAge('200'), AppStrings.invalidAgeError);
+    });
+
+    test('Valid positive integer returns null', () {
+      expect(AppValidators.validateAge('1'), isNull);
+      expect(AppValidators.validateAge('28'), isNull);
+      expect(AppValidators.validateAge('85'), isNull);
+    });
+  });
+
   group('AppValidators - National ID', () {
     test('Empty or null returns enterNationalId error', () {
       expect(AppValidators.validateNationalId(null), AppStrings.enterNationalId);

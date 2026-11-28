@@ -29,6 +29,21 @@ abstract class AppValidators {
     return null;
   }
 
+  /// Validates Age in years (Figma Frame 1:1710):
+  /// - Must be a positive integer greater than 0
+  /// - Must not exceed 125
+  static String? validateAge(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return AppStrings.invalidAgeError;
+    }
+    final trimmed = value.trim();
+    final int? age = int.tryParse(trimmed);
+    if (age == null || age <= 0 || age > 125) {
+      return AppStrings.invalidAgeError;
+    }
+    return null;
+  }
+
   /// Validates Egyptian National ID:
   /// - Exactly 14 digits
   /// - Numeric only

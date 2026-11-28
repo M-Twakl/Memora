@@ -12,6 +12,10 @@ abstract class AppAssets {
   // Navigation Icons
   static const String icBack = '$iconsPath/ic_back.svg';
 
+  // Patient Q&A Icons
+  static const String icGender = '$iconsPath/ic_gender.svg';
+  static const String icCalendar = '$iconsPath/ic_calendar.svg';
+
   // Auth & Login Icons
   static const String icIdCard = '$iconsPath/ic_id_card.svg';
   static const String icMail = '$iconsPath/ic_mail.svg';

@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:memora/core/constants/app_assets.dart';
 import 'package:memora/core/constants/app_strings.dart';
+import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/core/theme/app_colors.dart';
 import 'package:memora/shared/widgets/adaptive_layout.dart';
 import 'package:memora/shared/widgets/custom_button.dart';
@@ -51,15 +52,18 @@ class _PersonaViewState extends State<PersonaView> {
     if (widget.onNextPressed != null) {
       widget.onNextPressed!();
     } else {
-      // Future onboarding step (e.g. Patient Q&A)
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'Selected role: $_selectedRole',
+      if (_selectedRole == AppStrings.patientRole) {
+        context.push(AppRoutes.patientQa);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Selected role: $_selectedRole',
+            ),
+            duration: const Duration(seconds: 2),
           ),
-          duration: const Duration(seconds: 2),
-        ),
-      );
+        );
+      }
     }
   }
 

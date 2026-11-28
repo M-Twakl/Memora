@@ -66,6 +66,22 @@ abstract class AppStrings {
   static const String patientRole = 'Patient';
   static const String doctorRole = 'Doctor';
 
+  // Patient Q&A Flow (Figma Frames 1:1253, 1:1512, 1:1710)
+  static const String qaMainTitle = 'A few quick questions';
+  static const String qaMainSubtitle =
+      'They help doctors act faster in an emergency or before surgery.';
+  static const String whatIsYourGender = 'What is your gender?';
+  static const String femaleGender = 'Female';
+  static const String maleGender = 'Male';
+  static const String whatIsYourAge = 'What is Your age?';
+  static const String ageGuidance = 'Please enter their age in years.';
+  static const String agePlaceholder = 'e.g. 28';
+  static const String yearsUnit = 'Years';
+  static const String ageInYearsLabel = 'Age in years';
+  static const String invalidAgeError =
+      'Enter your age as a positive whole number of years, such as 28.';
+  static const String skipQuestions = 'Skip Questions';
+
   // Forgot Password Screen (Figma Frame 1:1085)
   static const String forgotPasswordTitle = 'forgot password';
   static const String forgotPasswordSubtitle =
