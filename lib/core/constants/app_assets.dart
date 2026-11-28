@@ -17,6 +17,7 @@ abstract class AppAssets {
   static const String icCalendar = '$iconsPath/ic_calendar.svg';
   static const String icSmoking = '$iconsPath/ic_smoking.svg';
   static const String icPill = '$iconsPath/ic_pill.svg';
+  static const String icActivity = '$iconsPath/ic_activity.svg';
 
   // Auth & Login Icons
   static const String icIdCard = '$iconsPath/ic_id_card.svg';

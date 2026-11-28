@@ -91,6 +91,11 @@ abstract class AppStrings {
   static const String medicationsGuidance =
       'Including daily or long-term medications.';
   static const String medicationsSpecifyPlaceholder = 'If yes, please specify';
+  static const String specifyPlaceholder = 'If yes, please specify';
+  static const String doYouHaveChronicDiseases =
+      'Do you have any chronic diseases?';
+  static const String chronicDiseasesGuidance =
+      'Such as diabetes, hypertension, heart disease, asthma, etc.';
   static const String skipQuestions = 'Skip Questions';
 
   // Forgot Password Screen (Figma Frame 1:1085)

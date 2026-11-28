@@ -13,13 +13,14 @@ import '../widgets/patient_qa_icon_badge.dart';
 import '../widgets/patient_qa_progress_bar.dart';
 import '../widgets/qa_age_input_field.dart';
 import '../widgets/qa_choice_card.dart';
-import '../widgets/qa_medications_input_field.dart';
+import '../widgets/qa_specify_input_field.dart';
 
 /// Full-screen Patient Q&A flow:
 /// - Step 1: Gender question (Figma Frame 1:1253)
 /// - Step 2: Age in years & Invalid age validation (Figma Frames 1:1512 & 1:1710)
 /// - Step 3: Smoking question (Figma Frame 1:1430)
 /// - Step 4: Medications question (Figma Frame 1:1485)
+/// - Step 5: Chronic diseases question (Figma Frame 1:1458)
 class PatientQaView extends StatefulWidget {
   final VoidCallback? onNextPressed;
   final VoidCallback? onSkipPressed;
@@ -28,6 +29,8 @@ class PatientQaView extends StatefulWidget {
   final String? initialSmokingStatus;
   final String? initialMedicationsStatus;
   final String? initialMedicationsText;
+  final String? initialChronicDiseasesStatus;
+  final String? initialChronicDiseasesText;
   final int initialStep;
 
   const PatientQaView({
@@ -39,6 +42,8 @@ class PatientQaView extends StatefulWidget {
     this.initialSmokingStatus,
     this.initialMedicationsStatus,
     this.initialMedicationsText,
+    this.initialChronicDiseasesStatus,
+    this.initialChronicDiseasesText,
     this.initialStep = 1,
   });
 
@@ -54,6 +59,8 @@ class _PatientQaViewState extends State<PatientQaView> {
   String? _selectedSmokingStatus;
   String? _takesMedications;
   late final TextEditingController _medicationsController;
+  String? _hasChronicDiseases;
+  late final TextEditingController _chronicDiseasesController;
 
   @override
   void initState() {
@@ -65,12 +72,16 @@ class _PatientQaViewState extends State<PatientQaView> {
     _takesMedications = widget.initialMedicationsStatus;
     _medicationsController =
         TextEditingController(text: widget.initialMedicationsText);
+    _hasChronicDiseases = widget.initialChronicDiseasesStatus;
+    _chronicDiseasesController =
+        TextEditingController(text: widget.initialChronicDiseasesText);
   }
 
   @override
   void dispose() {
     _ageController.dispose();
     _medicationsController.dispose();
+    _chronicDiseasesController.dispose();
     super.dispose();
   }
 
@@ -107,6 +118,19 @@ class _PatientQaViewState extends State<PatientQaView> {
     });
   }
 
+  void _selectChronicDiseases(String option) {
+    setState(() {
+      if (_hasChronicDiseases == option) {
+        _hasChronicDiseases = null;
+      } else {
+        _hasChronicDiseases = option;
+        if (option == AppStrings.smokeNo) {
+          _chronicDiseasesController.clear();
+        }
+      }
+    });
+  }
+
   void _onNext() {
     if (_currentStep == 1) {
       if (_selectedGender == null) return;
@@ -133,6 +157,11 @@ class _PatientQaViewState extends State<PatientQaView> {
       });
     } else if (_currentStep == 4) {
       if (_takesMedications == null) return;
+      setState(() {
+        _currentStep = 5;
+      });
+    } else if (_currentStep == 5) {
+      if (_hasChronicDiseases == null) return;
 
       if (widget.onNextPressed != null) {
         widget.onNextPressed!();
@@ -140,7 +169,7 @@ class _PatientQaViewState extends State<PatientQaView> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications',
+              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications, Chronic: $_hasChronicDiseases',
             ),
             duration: const Duration(seconds: 2),
           ),
@@ -184,6 +213,8 @@ class _PatientQaViewState extends State<PatientQaView> {
       return _selectedSmokingStatus != null;
     } else if (_currentStep == 4) {
       return _takesMedications != null;
+    } else if (_currentStep == 5) {
+      return _hasChronicDiseases != null;
     }
     return false;
   }
@@ -197,8 +228,10 @@ class _PatientQaViewState extends State<PatientQaView> {
       case 3:
         return AppAssets.icSmoking;
       case 4:
-      default:
         return AppAssets.icPill;
+      case 5:
+      default:
+        return AppAssets.icActivity;
     }
   }
 
@@ -246,12 +279,12 @@ class _PatientQaViewState extends State<PatientQaView> {
 
                           const SizedBox(height: 8),
 
-                          // 2. Section Header (Figma Frame 1:1257, 1:1434 & 1:1489)
+                          // 2. Section Header (Figma Frame 1:1257, 1:1434, 1:1489 & 1:1462)
                           const PatientQaHeader(),
 
                           const SizedBox(height: 22),
 
-                          // 3. Step Progress Bar (Step 1..4 of 8)
+                          // 3. Step Progress Bar (Step 1..5 of 8)
                           PatientQaProgressBar(
                             currentStep: _currentStep,
                             totalSteps: 8,
@@ -412,13 +445,70 @@ class _PatientQaViewState extends State<PatientQaView> {
                               ],
                             ),
                             const SizedBox(height: 16),
-                            QaMedicationsInputField(
+                            QaSpecifyInputField(
                               controller: _medicationsController,
                               onChanged: (value) {
                                 if (value.trim().isNotEmpty &&
                                     _takesMedications != AppStrings.smokeYes) {
                                   setState(() {
                                     _takesMedications = AppStrings.smokeYes;
+                                  });
+                                } else {
+                                  setState(() {});
+                                }
+                              },
+                            ),
+                          ] else if (_currentStep == 5) ...[
+                            Text(
+                              AppStrings.doYouHaveChronicDiseases,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              AppStrings.chronicDiseasesGuidance,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w300,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: QaChoiceCard(
+                                    label: AppStrings.smokeYes,
+                                    isSelected: _hasChronicDiseases ==
+                                        AppStrings.smokeYes,
+                                    onTap: () => _selectChronicDiseases(
+                                        AppStrings.smokeYes),
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: QaChoiceCard(
+                                    label: AppStrings.smokeNo,
+                                    isSelected: _hasChronicDiseases ==
+                                        AppStrings.smokeNo,
+                                    onTap: () => _selectChronicDiseases(
+                                        AppStrings.smokeNo),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            QaSpecifyInputField(
+                              controller: _chronicDiseasesController,
+                              onChanged: (value) {
+                                if (value.trim().isNotEmpty &&
+                                    _hasChronicDiseases !=
+                                        AppStrings.smokeYes) {
+                                  setState(() {
+                                    _hasChronicDiseases = AppStrings.smokeYes;
                                   });
                                 } else {
                                   setState(() {});
