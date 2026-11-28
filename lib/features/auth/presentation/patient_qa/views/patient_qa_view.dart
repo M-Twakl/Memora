@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memora/core/constants/app_assets.dart';
 import 'package:memora/core/constants/app_strings.dart';
+import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/core/theme/app_colors.dart';
 import 'package:memora/core/utils/validators.dart';
 import 'package:memora/shared/widgets/adaptive_layout.dart';
@@ -206,14 +207,7 @@ class _PatientQaViewState extends State<PatientQaView> {
       if (widget.onNextPressed != null) {
         widget.onNextPressed!();
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications, Chronic: $_hasChronicDiseases, Married: $_selectedMaritalStatus, Family History: $_familyGeneticHistory',
-            ),
-            duration: const Duration(seconds: 2),
-          ),
-        );
+        context.push(AppRoutes.chooseInputMethod);
       }
     }
   }
@@ -235,12 +229,7 @@ class _PatientQaViewState extends State<PatientQaView> {
     if (widget.onSkipPressed != null) {
       widget.onSkipPressed!();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Skipped patient questions.'),
-          duration: Duration(seconds: 2),
-        ),
-      );
+      context.push(AppRoutes.chooseInputMethod);
     }
   }
 

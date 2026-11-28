@@ -103,6 +103,17 @@ abstract class AppStrings {
   static const String familyGeneticHistoryGuidance =
       'Such as cancer, diabetes, heart disease, etc.';
   static const String notSure = 'Not Sure';
+
+  // Choose Input Method Screen (Figma Frame 1:1587)
+  static const String addPastRecordsTitle = 'Add your past records';
+  static const String addPastRecordsSubtitle =
+      'Choose how to bring them in. You review everything before it is saved.';
+  static const String scanDocuments = 'Scan documents';
+  static const String takePhoto = 'Take a photo';
+  static const String uploadFile = 'Upload a file';
+  static const String chooseFromGallery = 'Choose from gallery';
+  static const String askClinicsToSend = 'Ask my clinics to send them';
+  static const String skipForNow = 'Skip for now';
   static const String skipQuestions = 'Skip Questions';
 
   // Forgot Password Screen (Figma Frame 1:1085)
