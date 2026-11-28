@@ -66,7 +66,7 @@ abstract class AppStrings {
   static const String patientRole = 'Patient';
   static const String doctorRole = 'Doctor';
 
-  // Patient Q&A Flow (Figma Frames 1:1253, 1:1512, 1:1710)
+  // Patient Q&A Flow (Figma Frames 1:1253, 1:1512, 1:1710, 1:1430)
   static const String qaMainTitle = 'A few quick questions';
   static const String qaMainSubtitle =
       'They help doctors act faster in an emergency or before surgery.';
@@ -80,6 +80,17 @@ abstract class AppStrings {
   static const String ageInYearsLabel = 'Age in years';
   static const String invalidAgeError =
       'Enter your age as a positive whole number of years, such as 28.';
+  static const String doYouSmoke = 'Do You Smoke?';
+  static const String smokingGuidance =
+      'Including cigarettes, e-cigarettes, or other forms of tobacco.';
+  static const String smokeYes = 'Yes';
+  static const String smokeNo = 'No';
+  static const String smokeFormer = 'Former Smoker';
+  static const String areYouTakingMedications =
+      'Are you taking any regular medications?';
+  static const String medicationsGuidance =
+      'Including daily or long-term medications.';
+  static const String medicationsSpecifyPlaceholder = 'If yes, please specify';
   static const String skipQuestions = 'Skip Questions';
 
   // Forgot Password Screen (Figma Frame 1:1085)

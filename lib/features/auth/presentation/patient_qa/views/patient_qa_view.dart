@@ -13,15 +13,21 @@ import '../widgets/patient_qa_icon_badge.dart';
 import '../widgets/patient_qa_progress_bar.dart';
 import '../widgets/qa_age_input_field.dart';
 import '../widgets/qa_choice_card.dart';
+import '../widgets/qa_medications_input_field.dart';
 
 /// Full-screen Patient Q&A flow:
 /// - Step 1: Gender question (Figma Frame 1:1253)
 /// - Step 2: Age in years & Invalid age validation (Figma Frames 1:1512 & 1:1710)
+/// - Step 3: Smoking question (Figma Frame 1:1430)
+/// - Step 4: Medications question (Figma Frame 1:1485)
 class PatientQaView extends StatefulWidget {
   final VoidCallback? onNextPressed;
   final VoidCallback? onSkipPressed;
   final String? initialGender;
   final String? initialAge;
+  final String? initialSmokingStatus;
+  final String? initialMedicationsStatus;
+  final String? initialMedicationsText;
   final int initialStep;
 
   const PatientQaView({
@@ -30,6 +36,9 @@ class PatientQaView extends StatefulWidget {
     this.onSkipPressed,
     this.initialGender,
     this.initialAge,
+    this.initialSmokingStatus,
+    this.initialMedicationsStatus,
+    this.initialMedicationsText,
     this.initialStep = 1,
   });
 
@@ -42,6 +51,9 @@ class _PatientQaViewState extends State<PatientQaView> {
   String? _selectedGender;
   late final TextEditingController _ageController;
   String? _ageError;
+  String? _selectedSmokingStatus;
+  String? _takesMedications;
+  late final TextEditingController _medicationsController;
 
   @override
   void initState() {
@@ -49,11 +61,16 @@ class _PatientQaViewState extends State<PatientQaView> {
     _currentStep = widget.initialStep;
     _selectedGender = widget.initialGender;
     _ageController = TextEditingController(text: widget.initialAge);
+    _selectedSmokingStatus = widget.initialSmokingStatus;
+    _takesMedications = widget.initialMedicationsStatus;
+    _medicationsController =
+        TextEditingController(text: widget.initialMedicationsText);
   }
 
   @override
   void dispose() {
     _ageController.dispose();
+    _medicationsController.dispose();
     super.dispose();
   }
 
@@ -63,6 +80,29 @@ class _PatientQaViewState extends State<PatientQaView> {
         _selectedGender = null;
       } else {
         _selectedGender = gender;
+      }
+    });
+  }
+
+  void _selectSmokingStatus(String status) {
+    setState(() {
+      if (_selectedSmokingStatus == status) {
+        _selectedSmokingStatus = null;
+      } else {
+        _selectedSmokingStatus = status;
+      }
+    });
+  }
+
+  void _selectMedications(String option) {
+    setState(() {
+      if (_takesMedications == option) {
+        _takesMedications = null;
+      } else {
+        _takesMedications = option;
+        if (option == AppStrings.smokeNo) {
+          _medicationsController.clear();
+        }
       }
     });
   }
@@ -84,16 +124,23 @@ class _PatientQaViewState extends State<PatientQaView> {
 
       setState(() {
         _ageError = null;
+        _currentStep = 3;
       });
+    } else if (_currentStep == 3) {
+      if (_selectedSmokingStatus == null) return;
+      setState(() {
+        _currentStep = 4;
+      });
+    } else if (_currentStep == 4) {
+      if (_takesMedications == null) return;
 
       if (widget.onNextPressed != null) {
         widget.onNextPressed!();
       } else {
-        // Subsequent Q&A steps
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}',
+              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications',
             ),
             duration: const Duration(seconds: 2),
           ),
@@ -133,8 +180,26 @@ class _PatientQaViewState extends State<PatientQaView> {
       return _selectedGender != null;
     } else if (_currentStep == 2) {
       return _ageController.text.trim().isNotEmpty && _ageError == null;
+    } else if (_currentStep == 3) {
+      return _selectedSmokingStatus != null;
+    } else if (_currentStep == 4) {
+      return _takesMedications != null;
     }
     return false;
+  }
+
+  String get _stepBadgeAsset {
+    switch (_currentStep) {
+      case 1:
+        return AppAssets.icGender;
+      case 2:
+        return AppAssets.icCalendar;
+      case 3:
+        return AppAssets.icSmoking;
+      case 4:
+      default:
+        return AppAssets.icPill;
+    }
   }
 
   @override
@@ -181,12 +246,12 @@ class _PatientQaViewState extends State<PatientQaView> {
 
                           const SizedBox(height: 8),
 
-                          // 2. Section Header (Figma Frame 1:1257 & 1:1516)
+                          // 2. Section Header (Figma Frame 1:1257, 1:1434 & 1:1489)
                           const PatientQaHeader(),
 
                           const SizedBox(height: 22),
 
-                          // 3. Step Progress Bar (Step 1 or 2 of 8)
+                          // 3. Step Progress Bar (Step 1..4 of 8)
                           PatientQaProgressBar(
                             currentStep: _currentStep,
                             totalSteps: 8,
@@ -198,15 +263,13 @@ class _PatientQaViewState extends State<PatientQaView> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: PatientQaIconBadge(
-                              svgAsset: _currentStep == 1
-                                  ? AppAssets.icGender
-                                  : AppAssets.icCalendar,
+                              svgAsset: _stepBadgeAsset,
                             ),
                           ),
 
                           const SizedBox(height: 32),
 
-                          // 5. Question Title & Guidance
+                          // 5. Question Title & Content
                           if (_currentStep == 1) ...[
                             Text(
                               AppStrings.whatIsYourGender,
@@ -264,13 +327,111 @@ class _PatientQaViewState extends State<PatientQaView> {
                                 }
                               },
                             ),
+                          ] else if (_currentStep == 3) ...[
+                            Text(
+                              AppStrings.doYouSmoke,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              AppStrings.smokingGuidance,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w300,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            QaChoiceCard(
+                              label: AppStrings.smokeYes,
+                              isSelected:
+                                  _selectedSmokingStatus == AppStrings.smokeYes,
+                              onTap: () =>
+                                  _selectSmokingStatus(AppStrings.smokeYes),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.smokeNo,
+                              isSelected:
+                                  _selectedSmokingStatus == AppStrings.smokeNo,
+                              onTap: () =>
+                                  _selectSmokingStatus(AppStrings.smokeNo),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.smokeFormer,
+                              isSelected: _selectedSmokingStatus ==
+                                  AppStrings.smokeFormer,
+                              onTap: () =>
+                                  _selectSmokingStatus(AppStrings.smokeFormer),
+                            ),
+                          ] else if (_currentStep == 4) ...[
+                            Text(
+                              AppStrings.areYouTakingMedications,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              AppStrings.medicationsGuidance,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w300,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: QaChoiceCard(
+                                    label: AppStrings.smokeYes,
+                                    isSelected: _takesMedications ==
+                                        AppStrings.smokeYes,
+                                    onTap: () =>
+                                        _selectMedications(AppStrings.smokeYes),
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: QaChoiceCard(
+                                    label: AppStrings.smokeNo,
+                                    isSelected:
+                                        _takesMedications == AppStrings.smokeNo,
+                                    onTap: () =>
+                                        _selectMedications(AppStrings.smokeNo),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 16),
+                            QaMedicationsInputField(
+                              controller: _medicationsController,
+                              onChanged: (value) {
+                                if (value.trim().isNotEmpty &&
+                                    _takesMedications != AppStrings.smokeYes) {
+                                  setState(() {
+                                    _takesMedications = AppStrings.smokeYes;
+                                  });
+                                } else {
+                                  setState(() {});
+                                }
+                              },
+                            ),
                           ],
 
                           const Spacer(),
 
                           const SizedBox(height: 24),
 
-                          // 6. Skip Questions Link (Figma Frame 1:1276 & 1:1536)
+                          // 6. Skip Questions Link (Figma Frame 1:1276 & 1:1456)
                           Center(
                             child: InkWell(
                               onTap: _onSkip,
@@ -294,7 +455,7 @@ class _PatientQaViewState extends State<PatientQaView> {
 
                           const SizedBox(height: 16),
 
-                          // 7. Next Button (Figma Frame 1:1256 & 1:1515)
+                          // 7. Next Button (Figma Frame 1:1256 & 1:1433)
                           CustomButton(
                             text: AppStrings.next,
                             onPressed: _isNextButtonEnabled ? _onNext : () {},

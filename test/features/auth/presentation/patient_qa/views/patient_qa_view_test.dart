@@ -8,6 +8,7 @@ import 'package:memora/features/auth/presentation/patient_qa/widgets/patient_qa_
 import 'package:memora/features/auth/presentation/patient_qa/widgets/patient_qa_progress_bar.dart';
 import 'package:memora/features/auth/presentation/patient_qa/widgets/qa_age_input_field.dart';
 import 'package:memora/features/auth/presentation/patient_qa/widgets/qa_choice_card.dart';
+import 'package:memora/features/auth/presentation/patient_qa/widgets/qa_medications_input_field.dart';
 import 'package:memora/shared/widgets/custom_button.dart';
 
 void main() {
@@ -16,6 +17,9 @@ void main() {
     VoidCallback? onSkipPressed,
     String? initialGender,
     String? initialAge,
+    String? initialSmokingStatus,
+    String? initialMedicationsStatus,
+    String? initialMedicationsText,
     int initialStep = 1,
   }) {
     return MaterialApp(
@@ -24,6 +28,9 @@ void main() {
         onSkipPressed: onSkipPressed,
         initialGender: initialGender,
         initialAge: initialAge,
+        initialSmokingStatus: initialSmokingStatus,
+        initialMedicationsStatus: initialMedicationsStatus,
+        initialMedicationsText: initialMedicationsText,
         initialStep: initialStep,
       ),
     );
@@ -117,15 +124,13 @@ void main() {
   });
 
   testWidgets(
-      'Entering valid age clears error and invokes onNextPressed successfully',
+      'Entering valid age clears error and advances to Step 3 (Smoking)',
       (tester) async {
     setStandardPhoneViewport(tester);
-    bool nextInvoked = false;
 
     await tester.pumpWidget(
       buildTestWidget(
         initialStep: 2,
-        onNextPressed: () => nextInvoked = true,
       ),
     );
     await tester.pumpAndSettle();
@@ -138,8 +143,10 @@ void main() {
     await tester.tap(find.byType(CustomButton));
     await tester.pumpAndSettle();
 
-    expect(nextInvoked, isTrue);
-    expect(find.text(AppStrings.invalidAgeError), findsNothing);
+    // Advances to Step 3: Smoking
+    expect(find.text(AppStrings.doYouSmoke), findsOneWidget);
+    expect(find.text(AppStrings.smokingGuidance), findsOneWidget);
+    expect(find.byType(QaChoiceCard), findsNWidgets(3));
   });
 
   testWidgets('Back button on Step 2 navigates back to Step 1', (tester) async {
@@ -155,5 +162,133 @@ void main() {
 
     // Should return to Step 1
     expect(find.text(AppStrings.whatIsYourGender), findsOneWidget);
+  });
+
+  testWidgets(
+      'PatientQaView Step 3 renders smoking choices and advances to Step 4',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 3,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 1. Title & Guidance
+    expect(find.text(AppStrings.doYouSmoke), findsOneWidget);
+    expect(find.text(AppStrings.smokingGuidance), findsOneWidget);
+
+    // 2. Three options
+    expect(find.byType(QaChoiceCard), findsNWidgets(3));
+    expect(find.text(AppStrings.smokeYes), findsOneWidget);
+    expect(find.text(AppStrings.smokeNo), findsOneWidget);
+    expect(find.text(AppStrings.smokeFormer), findsOneWidget);
+
+    // 3. Next button initially disabled
+    var button = tester.widget<CustomButton>(find.byType(CustomButton));
+    expect(button.backgroundColor, AppColors.disabledButton);
+
+    // 4. Select "No"
+    await tester.tap(find.text(AppStrings.smokeNo));
+    await tester.pumpAndSettle();
+
+    final noCard = tester.widget<QaChoiceCard>(
+      find.widgetWithText(QaChoiceCard, AppStrings.smokeNo),
+    );
+    final yesCard = tester.widget<QaChoiceCard>(
+      find.widgetWithText(QaChoiceCard, AppStrings.smokeYes),
+    );
+    expect(noCard.isSelected, isTrue);
+    expect(yesCard.isSelected, isFalse);
+
+    button = tester.widget<CustomButton>(find.byType(CustomButton));
+    expect(button.backgroundColor, AppColors.primaryBlue);
+
+    // 5. Tap Next -> advances to Step 4 (Medications)
+    await tester.tap(find.byType(CustomButton));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.areYouTakingMedications), findsOneWidget);
+    expect(find.text(AppStrings.medicationsGuidance), findsOneWidget);
+  });
+
+  testWidgets('Back button on Step 3 navigates back to Step 2', (tester) async {
+    setStandardPhoneViewport(tester);
+    await tester.pumpWidget(buildTestWidget(initialStep: 3));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.doYouSmoke), findsOneWidget);
+
+    // Tap back button
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+
+    // Should return to Step 2
+    expect(find.text(AppStrings.whatIsYourAge), findsOneWidget);
+  });
+
+  testWidgets(
+      'PatientQaView Step 4 renders medications choices and input matching Frame 1:1485',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+    bool nextInvoked = false;
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 4,
+        onNextPressed: () => nextInvoked = true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 1. Question Title & Guidance
+    expect(find.text(AppStrings.areYouTakingMedications), findsOneWidget);
+    expect(find.text(AppStrings.medicationsGuidance), findsOneWidget);
+
+    // 2. Yes & No cards in Row
+    expect(find.byType(QaChoiceCard), findsNWidgets(2));
+    expect(find.text(AppStrings.smokeYes), findsOneWidget);
+    expect(find.text(AppStrings.smokeNo), findsOneWidget);
+
+    // 3. Medications specify field
+    expect(find.byType(QaMedicationsInputField), findsOneWidget);
+    expect(find.text(AppStrings.medicationsSpecifyPlaceholder), findsOneWidget);
+
+    // 4. Next button initially disabled
+    var button = tester.widget<CustomButton>(find.byType(CustomButton));
+    expect(button.backgroundColor, AppColors.disabledButton);
+
+    // 5. Select "Yes" and enter medication name
+    await tester.tap(find.widgetWithText(QaChoiceCard, AppStrings.smokeYes));
+    await tester.pumpAndSettle();
+
+    button = tester.widget<CustomButton>(find.byType(CustomButton));
+    expect(button.backgroundColor, AppColors.primaryBlue);
+
+    await tester.enterText(
+        find.byType(TextField), 'Metformin 500mg daily');
+    await tester.pumpAndSettle();
+
+    // 6. Tap Next -> invokes callback
+    await tester.tap(find.byType(CustomButton));
+    await tester.pumpAndSettle();
+    expect(nextInvoked, isTrue);
+  });
+
+  testWidgets('Back button on Step 4 navigates back to Step 3', (tester) async {
+    setStandardPhoneViewport(tester);
+    await tester.pumpWidget(buildTestWidget(initialStep: 4));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.areYouTakingMedications), findsOneWidget);
+
+    // Tap back button
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+
+    // Should return to Step 3
+    expect(find.text(AppStrings.doYouSmoke), findsOneWidget);
   });
 }

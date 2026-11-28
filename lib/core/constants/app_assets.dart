@@ -15,6 +15,8 @@ abstract class AppAssets {
   // Patient Q&A Icons
   static const String icGender = '$iconsPath/ic_gender.svg';
   static const String icCalendar = '$iconsPath/ic_calendar.svg';
+  static const String icSmoking = '$iconsPath/ic_smoking.svg';
+  static const String icPill = '$iconsPath/ic_pill.svg';
 
   // Auth & Login Icons
   static const String icIdCard = '$iconsPath/ic_id_card.svg';
