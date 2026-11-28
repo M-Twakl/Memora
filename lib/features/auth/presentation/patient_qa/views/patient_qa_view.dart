@@ -21,6 +21,7 @@ import '../widgets/qa_specify_input_field.dart';
 /// - Step 3: Smoking question (Figma Frame 1:1430)
 /// - Step 4: Medications question (Figma Frame 1:1485)
 /// - Step 5: Chronic diseases question (Figma Frame 1:1458)
+/// - Step 6: Marital status question (Figma Frame 1:1538)
 class PatientQaView extends StatefulWidget {
   final VoidCallback? onNextPressed;
   final VoidCallback? onSkipPressed;
@@ -31,6 +32,7 @@ class PatientQaView extends StatefulWidget {
   final String? initialMedicationsText;
   final String? initialChronicDiseasesStatus;
   final String? initialChronicDiseasesText;
+  final String? initialMaritalStatus;
   final int initialStep;
 
   const PatientQaView({
@@ -44,6 +46,7 @@ class PatientQaView extends StatefulWidget {
     this.initialMedicationsText,
     this.initialChronicDiseasesStatus,
     this.initialChronicDiseasesText,
+    this.initialMaritalStatus,
     this.initialStep = 1,
   });
 
@@ -61,6 +64,7 @@ class _PatientQaViewState extends State<PatientQaView> {
   late final TextEditingController _medicationsController;
   String? _hasChronicDiseases;
   late final TextEditingController _chronicDiseasesController;
+  String? _selectedMaritalStatus;
 
   @override
   void initState() {
@@ -75,6 +79,7 @@ class _PatientQaViewState extends State<PatientQaView> {
     _hasChronicDiseases = widget.initialChronicDiseasesStatus;
     _chronicDiseasesController =
         TextEditingController(text: widget.initialChronicDiseasesText);
+    _selectedMaritalStatus = widget.initialMaritalStatus;
   }
 
   @override
@@ -131,6 +136,16 @@ class _PatientQaViewState extends State<PatientQaView> {
     });
   }
 
+  void _selectMaritalStatus(String status) {
+    setState(() {
+      if (_selectedMaritalStatus == status) {
+        _selectedMaritalStatus = null;
+      } else {
+        _selectedMaritalStatus = status;
+      }
+    });
+  }
+
   void _onNext() {
     if (_currentStep == 1) {
       if (_selectedGender == null) return;
@@ -162,6 +177,11 @@ class _PatientQaViewState extends State<PatientQaView> {
       });
     } else if (_currentStep == 5) {
       if (_hasChronicDiseases == null) return;
+      setState(() {
+        _currentStep = 6;
+      });
+    } else if (_currentStep == 6) {
+      if (_selectedMaritalStatus == null) return;
 
       if (widget.onNextPressed != null) {
         widget.onNextPressed!();
@@ -169,7 +189,7 @@ class _PatientQaViewState extends State<PatientQaView> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications, Chronic: $_hasChronicDiseases',
+              'Completed Q&A: Gender: $_selectedGender, Age: ${_ageController.text}, Smoking: $_selectedSmokingStatus, Medications: $_takesMedications, Chronic: $_hasChronicDiseases, Married: $_selectedMaritalStatus',
             ),
             duration: const Duration(seconds: 2),
           ),
@@ -215,6 +235,8 @@ class _PatientQaViewState extends State<PatientQaView> {
       return _takesMedications != null;
     } else if (_currentStep == 5) {
       return _hasChronicDiseases != null;
+    } else if (_currentStep == 6) {
+      return _selectedMaritalStatus != null;
     }
     return false;
   }
@@ -230,8 +252,10 @@ class _PatientQaViewState extends State<PatientQaView> {
       case 4:
         return AppAssets.icPill;
       case 5:
-      default:
         return AppAssets.icActivity;
+      case 6:
+      default:
+        return AppAssets.icWedding;
     }
   }
 
@@ -279,12 +303,12 @@ class _PatientQaViewState extends State<PatientQaView> {
 
                           const SizedBox(height: 8),
 
-                          // 2. Section Header (Figma Frame 1:1257, 1:1434, 1:1489 & 1:1462)
+                          // 2. Section Header (Figma Frame 1:1257, 1:1434, 1:1489, 1:1462 & 1:1542)
                           const PatientQaHeader(),
 
                           const SizedBox(height: 22),
 
-                          // 3. Step Progress Bar (Step 1..5 of 8)
+                          // 3. Step Progress Bar (Step 1..6 of 8)
                           PatientQaProgressBar(
                             currentStep: _currentStep,
                             totalSteps: 8,
@@ -514,6 +538,39 @@ class _PatientQaViewState extends State<PatientQaView> {
                                   setState(() {});
                                 }
                               },
+                            ),
+                          ] else if (_currentStep == 6) ...[
+                            Text(
+                              AppStrings.areYouMarried,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            QaChoiceCard(
+                              label: AppStrings.smokeYes,
+                              isSelected: _selectedMaritalStatus ==
+                                  AppStrings.smokeYes,
+                              onTap: () =>
+                                  _selectMaritalStatus(AppStrings.smokeYes),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.smokeNo,
+                              isSelected:
+                                  _selectedMaritalStatus == AppStrings.smokeNo,
+                              onTap: () =>
+                                  _selectMaritalStatus(AppStrings.smokeNo),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.preferNotToSay,
+                              isSelected: _selectedMaritalStatus ==
+                                  AppStrings.preferNotToSay,
+                              onTap: () => _selectMaritalStatus(
+                                  AppStrings.preferNotToSay),
                             ),
                           ],
 

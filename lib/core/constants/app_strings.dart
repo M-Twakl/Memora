@@ -96,6 +96,8 @@ abstract class AppStrings {
       'Do you have any chronic diseases?';
   static const String chronicDiseasesGuidance =
       'Such as diabetes, hypertension, heart disease, asthma, etc.';
+  static const String areYouMarried = 'Are you married?';
+  static const String preferNotToSay = 'Prefer Not To Say';
   static const String skipQuestions = 'Skip Questions';
 
   // Forgot Password Screen (Figma Frame 1:1085)
