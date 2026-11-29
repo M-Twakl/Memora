@@ -42,4 +42,11 @@ abstract class AppColors {
   static const Color infoBackground = Color(0xFFEFF8FF);
   static const Color submittingText = Color(0xFF828282);
   static const Color disabledButton = Color(0xFFD9D9D9);
+
+  // Upload & Records Palette (Figma Frames 91:3103, 91:2849, 91:3051)
+  static const Color uploadIconBg = Color(0xFFE5F2FE); // Frame 144 fill #00a2ff at opacity or #E5F2FE
+  static const Color uploadCardBorder = Color(0xFFB0B2B2);
+  static const Color successGreenBg = Color(0xFFB3F1AE);
+  static const Color successGreen = Color(0xFF2BC520);
+  static const Color progressBarBg = Color(0xFFD9D9D9);
 }

@@ -11,6 +11,11 @@ abstract class AppRoutes {
   static const String patientQa = '/patient-qa';
   static const String chooseInputMethod = '/choose-input-method';
   static const String childrenDetails = '/children-details';
+  static const String cameraCapture = '/camera-capture';
+  static const String scanDocuments = '/scan-documents';
+  static const String cameraPermissionDenied = '/camera-permission-denied';
+  static const String uploadFile = '/upload-file';
+  static const String aiDataExtraction = '/ai-data-extraction';
   static const String verifyCode = '/verify-code';
   static const String authDone = '/done';
 }
