@@ -87,7 +87,7 @@ class _AuthenticateIdViewState extends State<AuthenticateIdView> {
     if (widget.onNext != null) {
       widget.onNext!((front: _frontImage, back: _backImage));
     } else {
-      context.push(AppRoutes.verifyIdentityStep);
+      context.push(AppRoutes.takeSelfieWithId);
     }
   }
 

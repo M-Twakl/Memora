@@ -260,6 +260,20 @@ abstract class AppStrings {
   static const String retakeIdPhotoButton = 'Retake ID Photo';
   static const String backToIdPhotos = 'Back to ID photos';
 
+  // Selfie with ID Screen (Figma Frame 1:2030)
+  static const String takeSelfieWithIdTitle = 'Take A Selfie With Your ID';
+  static const String takeSelfieWithIdSubtitle =
+      'Hold your ID next to your face so we can see both clearly.';
+  static const String selfieWithYourId = 'Selfie With Your ID';
+  static const String selfieAdded = 'Selfie with your ID added';
+  static const String tipLookStraight = 'Look straight at the camera';
+  static const String tipKeepIdVisible =
+      'Keep your ID fully visible and readable';
+  static const String tipUseGoodLighting = 'Use good lighting';
+  static const String authenticate = 'Authenticate';
+  static const String selfieRequired =
+      'Please take or upload a selfie with your ID to continue.';
+
   // Forgot Password Screen (Figma Frame 1:1085)
   static const String forgotPasswordTitle = 'forgot password';
   static const String forgotPasswordSubtitle =

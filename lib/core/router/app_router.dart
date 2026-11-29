@@ -12,6 +12,7 @@ import 'package:memora/features/records/presentation/upload_file/views/upload_fi
 import 'package:memora/features/records/presentation/ai_data_extraction/views/ai_data_extraction_view.dart';
 import 'package:memora/features/auth/presentation/identity/views/authenticate_id_view.dart';
 import 'package:memora/features/auth/presentation/identity/views/id_photo_action_required_view.dart';
+import 'package:memora/features/auth/presentation/identity/views/take_selfie_with_id_view.dart';
 import 'package:memora/features/auth/presentation/identity/views/verify_identity_step_view.dart';
 import 'package:memora/features/auth/presentation/login/views/login_view.dart';
 import 'package:memora/features/auth/presentation/patient_qa/views/children_details_view.dart';
@@ -136,6 +137,10 @@ class AppRouter {
           final message = state.extra as String?;
           return IdPhotoActionRequiredView(customRejectionMessage: message);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.takeSelfieWithId,
+        builder: (context, state) => const TakeSelfieWithIdView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
