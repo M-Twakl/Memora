@@ -42,6 +42,10 @@ abstract class AppAssets {
   static const String icSearchX = '$iconsPath/ic_search_x.svg';
   static const String icCloudOff = '$iconsPath/ic_cloud_off.svg';
 
+  // Authentication Section (Figma Frames 1:1899, 1:1944, 1:2004)
+  static const String icShieldUser = '$iconsPath/ic_shield_user.svg';
+  static const String icScanLine = '$iconsPath/ic_scan_line.svg';
+
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';
   static const String onboardingIllustration2 = '$svgsPath/onboarding_illustration_2.svg';
