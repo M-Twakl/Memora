@@ -60,7 +60,7 @@ abstract class AppStrings {
   static const String confirmPasswordNotice =
       'Confirm your password to continue.';
 
-  // Persona Screen (Figma Frame 1:1278)
+  // Persona Screen (Figma Frame 91:2390)
   static const String personaTitle = 'How will you use Memora?';
   static const String personaSubtitle = 'Select your role to continue.';
   static const String patientRole = 'Patient';
@@ -76,8 +76,10 @@ abstract class AppStrings {
   static const String whatIsYourAge = 'What is Your age?';
   static const String ageGuidance = 'Please enter their age in years.';
   static const String agePlaceholder = 'e.g. 28';
+  static const String datePlaceholder = 'DD / MM / YYYY';
   static const String yearsUnit = 'Years';
   static const String ageInYearsLabel = 'Age in years';
+  static const String ageNumberHint = 'e.g. 25';
   static const String invalidAgeError =
       'Enter your age as a positive whole number of years, such as 28.';
   static const String doYouSmoke = 'Do You Smoke?';
@@ -103,6 +105,27 @@ abstract class AppStrings {
   static const String familyGeneticHistoryGuidance =
       'Such as cancer, diabetes, heart disease, etc.';
   static const String notSure = 'Not Sure';
+  static const String doYouHaveChildren = 'Do You Have Children?';
+  static const String wouldYouLikeToAddChildren =
+      'Would You Like To Add Your Children Now?';
+  static const String addNow = 'Add Now';
+  static const String maybeLater = 'Maybe Later';
+
+  // Children Details Screen (Figma Frames 91:2714 & 91:2751)
+  static const String yourChildrenDetailsTitle = "Your Children's Details";
+  static const String yourChildrenDetailsSubtitle =
+      "Enter your children's details below.";
+  static const String childFullNameLabel = 'Full name';
+  static const String childDateOfBirthLabel = 'Date of birth';
+  static const String childGenderLabel = 'Gender';
+  static const String stillReceivingVaccines = 'Still Receiving Vaccines?';
+  static const String severeOrLongTermIllness = 'Severe Or Long-Term Illness?';
+  static const String illnessNameLabel = 'Illness Name';
+  static const String addAnotherChild = '+ Add Another Child';
+  static const String save = 'Save';
+  static const String emptyFieldsAlertTitle = 'Empty Fields';
+  static const String emptyFieldsAlertMessage =
+      'These fields cannot be left empty. You must either fill them in or remove that child.';
 
   // Choose Input Method Screen (Figma Frame 1:1587)
   static const String addPastRecordsTitle = 'Add your past records';
@@ -130,8 +153,7 @@ abstract class AppStrings {
   static const String createNewPassword = 'create new password';
   static const String passwordsDoNotMatch =
       'Passwords don’t match. Re-enter the same password.';
-  static const String enterConfirmPassword =
-      'Please confirm your password';
+  static const String enterConfirmPassword = 'Please confirm your password';
 
   // Validation Messages
   static const String enterNationalId = 'Please enter your National ID';
@@ -178,16 +200,13 @@ abstract class AppStrings {
   static const String resend = 'Resend';
   static const String codeDoesNotMatch =
       'The code doesn’t match. Check all five digits and try again.';
-  static const String codeExpiresGuidance =
-      'Code expires in minutes : seconds';
+  static const String codeExpiresGuidance = 'Code expires in minutes : seconds';
   static const String codeExpiredMessage =
       'This code has expired. Resend to get a new code.';
-  static const String codeExpiredGuidance =
-      'Code expired · Request a new code';
+  static const String codeExpiredGuidance = 'Code expired · Request a new code';
   static const String newCodeSentNotice =
       'A new code has been sent to your e-mail.';
-  static const String enterNewCodeGuidance =
-      'Enter the new five-digit code.';
+  static const String enterNewCodeGuidance = 'Enter the new five-digit code.';
   static const String resendCooldownGuidance =
       'You can resend when the countdown ends.';
 

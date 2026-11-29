@@ -17,16 +17,20 @@ import '../widgets/qa_choice_card.dart';
 import '../widgets/qa_specify_input_field.dart';
 
 /// Full-screen Patient Q&A flow:
-/// - Step 1: Gender question (Figma Frame 1:1253)
-/// - Step 2: Age in years & Invalid age validation (Figma Frames 1:1512 & 1:1710)
-/// - Step 3: Smoking question (Figma Frame 1:1430)
-/// - Step 4: Medications question (Figma Frame 1:1485)
-/// - Step 5: Chronic diseases question (Figma Frame 1:1458)
-/// - Step 6: Marital status question (Figma Frame 1:1538)
-/// - Step 7: Family genetic diseases question (Figma Frame 1:1563)
+/// - Step 1: Gender question (Figma Frame 91:2365)
+/// - Step 2: Age / Date of birth question (Figma Frame 91:2623)
+/// - Step 3: Smoking question (Figma Frame 91:2541)
+/// - Step 4: Medications question (Figma Frame 91:2596)
+/// - Step 5: Chronic diseases question (Figma Frame 91:2569)
+/// - Step 6: Family genetic history question (Figma Frame 91:2792)
+/// - Step 7: Marital status question (Figma Frame 91:2648)
+/// - Step 8: Children question (Figma Frame 91:2672)
+/// - Step 9: Add children prompt (Figma Frame 91:2697)
 class PatientQaView extends StatefulWidget {
   final VoidCallback? onNextPressed;
   final VoidCallback? onSkipPressed;
+  final VoidCallback? onAddChildrenNow;
+  final VoidCallback? onMaybeLater;
   final String? initialGender;
   final String? initialAge;
   final String? initialSmokingStatus;
@@ -34,14 +38,17 @@ class PatientQaView extends StatefulWidget {
   final String? initialMedicationsText;
   final String? initialChronicDiseasesStatus;
   final String? initialChronicDiseasesText;
-  final String? initialMaritalStatus;
   final String? initialFamilyGeneticHistory;
+  final String? initialMaritalStatus;
+  final String? initialHasChildren;
   final int initialStep;
 
   const PatientQaView({
     super.key,
     this.onNextPressed,
     this.onSkipPressed,
+    this.onAddChildrenNow,
+    this.onMaybeLater,
     this.initialGender,
     this.initialAge,
     this.initialSmokingStatus,
@@ -49,8 +56,9 @@ class PatientQaView extends StatefulWidget {
     this.initialMedicationsText,
     this.initialChronicDiseasesStatus,
     this.initialChronicDiseasesText,
-    this.initialMaritalStatus,
     this.initialFamilyGeneticHistory,
+    this.initialMaritalStatus,
+    this.initialHasChildren,
     this.initialStep = 1,
   });
 
@@ -68,8 +76,9 @@ class _PatientQaViewState extends State<PatientQaView> {
   late final TextEditingController _medicationsController;
   String? _hasChronicDiseases;
   late final TextEditingController _chronicDiseasesController;
-  String? _selectedMaritalStatus;
   String? _familyGeneticHistory;
+  String? _selectedMaritalStatus;
+  String? _hasChildren;
 
   @override
   void initState() {
@@ -84,8 +93,9 @@ class _PatientQaViewState extends State<PatientQaView> {
     _hasChronicDiseases = widget.initialChronicDiseasesStatus;
     _chronicDiseasesController =
         TextEditingController(text: widget.initialChronicDiseasesText);
-    _selectedMaritalStatus = widget.initialMaritalStatus;
     _familyGeneticHistory = widget.initialFamilyGeneticHistory;
+    _selectedMaritalStatus = widget.initialMaritalStatus;
+    _hasChildren = widget.initialHasChildren;
   }
 
   @override
@@ -142,6 +152,16 @@ class _PatientQaViewState extends State<PatientQaView> {
     });
   }
 
+  void _selectFamilyGeneticHistory(String status) {
+    setState(() {
+      if (_familyGeneticHistory == status) {
+        _familyGeneticHistory = null;
+      } else {
+        _familyGeneticHistory = status;
+      }
+    });
+  }
+
   void _selectMaritalStatus(String status) {
     setState(() {
       if (_selectedMaritalStatus == status) {
@@ -152,12 +172,12 @@ class _PatientQaViewState extends State<PatientQaView> {
     });
   }
 
-  void _selectFamilyGeneticHistory(String status) {
+  void _selectHasChildren(String option) {
     setState(() {
-      if (_familyGeneticHistory == status) {
-        _familyGeneticHistory = null;
+      if (_hasChildren == option) {
+        _hasChildren = null;
       } else {
-        _familyGeneticHistory = status;
+        _hasChildren = option;
       }
     });
   }
@@ -197,18 +217,53 @@ class _PatientQaViewState extends State<PatientQaView> {
         _currentStep = 6;
       });
     } else if (_currentStep == 6) {
-      if (_selectedMaritalStatus == null) return;
+      if (_familyGeneticHistory == null) return;
       setState(() {
         _currentStep = 7;
       });
     } else if (_currentStep == 7) {
-      if (_familyGeneticHistory == null) return;
-
-      if (widget.onNextPressed != null) {
-        widget.onNextPressed!();
+      if (_selectedMaritalStatus == null) return;
+      if (_selectedMaritalStatus == AppStrings.smokeNo) {
+        _finishQaFlow();
       } else {
-        context.push(AppRoutes.chooseInputMethod);
+        setState(() {
+          _currentStep = 8;
+        });
       }
+    } else if (_currentStep == 8) {
+      if (_hasChildren == null) return;
+
+      if (_hasChildren == AppStrings.smokeYes) {
+        setState(() {
+          _currentStep = 9;
+        });
+      } else {
+        _finishQaFlow();
+      }
+    }
+  }
+
+  void _finishQaFlow() {
+    if (widget.onNextPressed != null) {
+      widget.onNextPressed!();
+    } else {
+      context.push(AppRoutes.chooseInputMethod);
+    }
+  }
+
+  void _handleAddChildrenNow() {
+    if (widget.onAddChildrenNow != null) {
+      widget.onAddChildrenNow!();
+    } else {
+      context.push(AppRoutes.childrenDetails);
+    }
+  }
+
+  void _handleMaybeLater() {
+    if (widget.onMaybeLater != null) {
+      widget.onMaybeLater!();
+    } else {
+      _finishQaFlow();
     }
   }
 
@@ -245,9 +300,11 @@ class _PatientQaViewState extends State<PatientQaView> {
     } else if (_currentStep == 5) {
       return _hasChronicDiseases != null;
     } else if (_currentStep == 6) {
-      return _selectedMaritalStatus != null;
-    } else if (_currentStep == 7) {
       return _familyGeneticHistory != null;
+    } else if (_currentStep == 7) {
+      return _selectedMaritalStatus != null;
+    } else if (_currentStep == 8) {
+      return _hasChildren != null;
     }
     return false;
   }
@@ -265,10 +322,13 @@ class _PatientQaViewState extends State<PatientQaView> {
       case 5:
         return AppAssets.icActivity;
       case 6:
-        return AppAssets.icWedding;
-      case 7:
-      default:
         return AppAssets.icDna;
+      case 7:
+        return AppAssets.icWedding;
+      case 8:
+      case 9:
+      default:
+        return AppAssets.icBaby;
     }
   }
 
@@ -316,28 +376,29 @@ class _PatientQaViewState extends State<PatientQaView> {
 
                           const SizedBox(height: 8),
 
-                          // 2. Section Header (Figma Frame 1:1257, 1:1434, 1:1489, 1:1462, 1:1542 & 1:1567)
+                          // 2. Section Header
                           const PatientQaHeader(),
 
                           const SizedBox(height: 22),
 
-                          // 3. Step Progress Bar (Step 1..7 of 8)
+                          // 3. Step Progress Bar
                           PatientQaProgressBar(
                             currentStep: _currentStep,
-                            totalSteps: 8,
+                            totalSteps: 9,
                           ),
 
                           const SizedBox(height: 32),
 
-                          // 4. Question Category Icon Badge
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: PatientQaIconBadge(
-                              svgAsset: _stepBadgeAsset,
+                          // 4. Question Category Icon Badge (Steps 1-8)
+                          if (_currentStep < 9) ...[
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: PatientQaIconBadge(
+                                svgAsset: _stepBadgeAsset,
+                              ),
                             ),
-                          ),
-
-                          const SizedBox(height: 32),
+                            const SizedBox(height: 32),
+                          ],
 
                           // 5. Question Title & Content
                           if (_currentStep == 1) ...[
@@ -554,39 +615,6 @@ class _PatientQaViewState extends State<PatientQaView> {
                             ),
                           ] else if (_currentStep == 6) ...[
                             Text(
-                              AppStrings.areYouMarried,
-                              style: GoogleFonts.alexandria(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textOnboardingDark,
-                              ),
-                            ),
-                            const SizedBox(height: 32),
-                            QaChoiceCard(
-                              label: AppStrings.smokeYes,
-                              isSelected: _selectedMaritalStatus ==
-                                  AppStrings.smokeYes,
-                              onTap: () =>
-                                  _selectMaritalStatus(AppStrings.smokeYes),
-                            ),
-                            const SizedBox(height: 16),
-                            QaChoiceCard(
-                              label: AppStrings.smokeNo,
-                              isSelected:
-                                  _selectedMaritalStatus == AppStrings.smokeNo,
-                              onTap: () =>
-                                  _selectMaritalStatus(AppStrings.smokeNo),
-                            ),
-                            const SizedBox(height: 16),
-                            QaChoiceCard(
-                              label: AppStrings.preferNotToSay,
-                              isSelected: _selectedMaritalStatus ==
-                                  AppStrings.preferNotToSay,
-                              onTap: () => _selectMaritalStatus(
-                                  AppStrings.preferNotToSay),
-                            ),
-                          ] else if (_currentStep == 7) ...[
-                            Text(
                               AppStrings.familyGeneticHistory,
                               style: GoogleFonts.alexandria(
                                 fontSize: 18,
@@ -627,51 +655,135 @@ class _PatientQaViewState extends State<PatientQaView> {
                               onTap: () => _selectFamilyGeneticHistory(
                                   AppStrings.notSure),
                             ),
+                          ] else if (_currentStep == 7) ...[
+                            Text(
+                              AppStrings.areYouMarried,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            QaChoiceCard(
+                              label: AppStrings.smokeYes,
+                              isSelected: _selectedMaritalStatus ==
+                                  AppStrings.smokeYes,
+                              onTap: () =>
+                                  _selectMaritalStatus(AppStrings.smokeYes),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.smokeNo,
+                              isSelected:
+                                  _selectedMaritalStatus == AppStrings.smokeNo,
+                              onTap: () =>
+                                  _selectMaritalStatus(AppStrings.smokeNo),
+                            ),
+                          ] else if (_currentStep == 8) ...[
+                            Text(
+                              AppStrings.doYouHaveChildren,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            QaChoiceCard(
+                              label: AppStrings.smokeYes,
+                              isSelected: _hasChildren == AppStrings.smokeYes,
+                              onTap: () => _selectHasChildren(AppStrings.smokeYes),
+                            ),
+                            const SizedBox(height: 16),
+                            QaChoiceCard(
+                              label: AppStrings.smokeNo,
+                              isSelected: _hasChildren == AppStrings.smokeNo,
+                              onTap: () => _selectHasChildren(AppStrings.smokeNo),
+                            ),
+                          ] else if (_currentStep == 9) ...[
+                            Text(
+                              AppStrings.wouldYouLikeToAddChildren,
+                              style: GoogleFonts.alexandria(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textOnboardingDark,
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            CustomButton(
+                              text: AppStrings.addNow,
+                              onPressed: _handleAddChildrenNow,
+                              height: 56.0,
+                              borderRadius: 40.0,
+                              backgroundColor: AppColors.primaryBlue,
+                              textColor: AppColors.white,
+                            ),
+                            const SizedBox(height: 16),
+                            Center(
+                              child: InkWell(
+                                onTap: _handleMaybeLater,
+                                borderRadius: BorderRadius.circular(8),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12.0,
+                                    vertical: 6.0,
+                                  ),
+                                  child: Text(
+                                    AppStrings.maybeLater,
+                                    style: GoogleFonts.alexandria(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w300,
+                                      color: AppColors.textOnboardingDark,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ],
 
                           const Spacer(),
 
                           const SizedBox(height: 24),
 
-                          // 6. Skip Questions Link (Figma Frame 1:1276 & 1:1456)
-                          Center(
-                            child: InkWell(
-                              onTap: _onSkip,
-                              borderRadius: BorderRadius.circular(8),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12.0,
-                                  vertical: 6.0,
-                                ),
-                                child: Text(
-                                  AppStrings.skipQuestions,
-                                  style: GoogleFonts.alexandria(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w300,
-                                    color: AppColors.textOnboardingDark,
+                          // 6. Skip Questions Link (Steps 1-8)
+                          if (_currentStep < 9) ...[
+                            Center(
+                              child: InkWell(
+                                onTap: _onSkip,
+                                borderRadius: BorderRadius.circular(8),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12.0,
+                                    vertical: 6.0,
+                                  ),
+                                  child: Text(
+                                    AppStrings.skipQuestions,
+                                    style: GoogleFonts.alexandria(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w300,
+                                      color: AppColors.textOnboardingDark,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                          ),
-
-                          const SizedBox(height: 16),
-
-                          // 7. Next Button (Figma Frame 1:1256 & 1:1433)
-                          CustomButton(
-                            text: AppStrings.next,
-                            onPressed: _isNextButtonEnabled ? _onNext : () {},
-                            height: 56.0,
-                            borderRadius: 40.0,
-                            backgroundColor: _isNextButtonEnabled
-                                ? AppColors.primaryBlue
-                                : AppColors.disabledButton,
-                            textColor: _isNextButtonEnabled
-                                ? AppColors.white
-                                : AppColors.submittingText,
-                          ),
-
-                          const SizedBox(height: 16),
+                            const SizedBox(height: 16),
+                            // 7. Next Button
+                            CustomButton(
+                              text: AppStrings.next,
+                              onPressed: _isNextButtonEnabled ? _onNext : () {},
+                              height: 56.0,
+                              borderRadius: 40.0,
+                              backgroundColor: _isNextButtonEnabled
+                                  ? AppColors.primaryBlue
+                                  : AppColors.disabledButton,
+                              textColor: _isNextButtonEnabled
+                                  ? AppColors.white
+                                  : AppColors.submittingText,
+                            ),
+                            const SizedBox(height: 16),
+                          ],
                         ],
                       ),
                     ),

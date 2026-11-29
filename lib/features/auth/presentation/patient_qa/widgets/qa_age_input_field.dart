@@ -3,17 +3,21 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:memora/core/constants/app_strings.dart';
 import 'package:memora/core/theme/app_colors.dart';
 
-/// Pill-shaped age input field with "Years" suffix matching Figma Frames 1:1531 & 1:1727.
+/// Pill-shaped age / date of birth input field matching Figma Frames 91:2642 & 91:2958.
 class QaAgeInputField extends StatelessWidget {
   final TextEditingController controller;
   final String? errorText;
   final ValueChanged<String>? onChanged;
+  final String hintText;
+  final bool showUnit;
 
   const QaAgeInputField({
     super.key,
     required this.controller,
     this.errorText,
     this.onChanged,
+    this.hintText = AppStrings.ageNumberHint,
+    this.showUnit = true,
   });
 
   @override
@@ -36,7 +40,7 @@ class QaAgeInputField extends StatelessWidget {
               color: AppColors.textOnboardingDark,
             ),
             decoration: InputDecoration(
-              hintText: AppStrings.agePlaceholder,
+              hintText: hintText,
               hintStyle: GoogleFonts.alexandria(
                 fontSize: 16,
                 fontWeight: FontWeight.w300,
@@ -48,21 +52,23 @@ class QaAgeInputField extends StatelessWidget {
                 horizontal: 20.0,
                 vertical: 18.0,
               ),
-              suffixIcon: Padding(
-                padding: const EdgeInsets.only(right: 20.0),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  widthFactor: 1.0,
-                  child: Text(
-                    AppStrings.yearsUnit,
-                    style: GoogleFonts.alexandria(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.primaryBlue,
-                    ),
-                  ),
-                ),
-              ),
+              suffixIcon: showUnit
+                  ? Padding(
+                      padding: const EdgeInsets.only(right: 20.0),
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        widthFactor: 1.0,
+                        child: Text(
+                          AppStrings.yearsUnit,
+                          style: GoogleFonts.alexandria(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.primaryBlue,
+                          ),
+                        ),
+                      ),
+                    )
+                  : null,
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(40.0),
                 borderSide: BorderSide(

@@ -126,8 +126,8 @@ class ChooseInputMethodView extends StatelessWidget {
 
                           // 3. Progress Bar (100% full, matching Frame 1:1593)
                           const PatientQaProgressBar(
-                            currentStep: 8,
-                            totalSteps: 8,
+                            currentStep: 9,
+                            totalSteps: 9,
                           ),
 
                           const SizedBox(height: 32),

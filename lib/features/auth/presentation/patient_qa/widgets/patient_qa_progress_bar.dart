@@ -10,7 +10,7 @@ class PatientQaProgressBar extends StatelessWidget {
   const PatientQaProgressBar({
     super.key,
     required this.currentStep,
-    this.totalSteps = 8,
+    this.totalSteps = 9,
   }) : assert(currentStep >= 1 && currentStep <= totalSteps);
 
   @override

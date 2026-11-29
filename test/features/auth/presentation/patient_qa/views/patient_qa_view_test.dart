@@ -15,6 +15,8 @@ void main() {
   Widget buildTestWidget({
     VoidCallback? onNextPressed,
     VoidCallback? onSkipPressed,
+    VoidCallback? onAddChildrenNow,
+    VoidCallback? onMaybeLater,
     String? initialGender,
     String? initialAge,
     String? initialSmokingStatus,
@@ -24,12 +26,15 @@ void main() {
     String? initialChronicDiseasesText,
     String? initialMaritalStatus,
     String? initialFamilyGeneticHistory,
+    String? initialHasChildren,
     int initialStep = 1,
   }) {
     return MaterialApp(
       home: PatientQaView(
         onNextPressed: onNextPressed,
         onSkipPressed: onSkipPressed,
+        onAddChildrenNow: onAddChildrenNow,
+        onMaybeLater: onMaybeLater,
         initialGender: initialGender,
         initialAge: initialAge,
         initialSmokingStatus: initialSmokingStatus,
@@ -39,6 +44,7 @@ void main() {
         initialChronicDiseasesText: initialChronicDiseasesText,
         initialMaritalStatus: initialMaritalStatus,
         initialFamilyGeneticHistory: initialFamilyGeneticHistory,
+        initialHasChildren: initialHasChildren,
         initialStep: initialStep,
       ),
     );
@@ -95,7 +101,7 @@ void main() {
   });
 
   testWidgets(
-      'PatientQaView Step 2 renders Age input with "Years" suffix matching Frame 1:1512',
+      'PatientQaView Step 2 renders Age input with number hint and Years suffix',
       (tester) async {
     setStandardPhoneViewport(tester);
     await tester.pumpWidget(buildTestWidget(initialStep: 2));
@@ -103,8 +109,8 @@ void main() {
 
     expect(find.text(AppStrings.whatIsYourAge), findsOneWidget);
     expect(find.text(AppStrings.ageGuidance), findsOneWidget);
+    expect(find.text(AppStrings.ageNumberHint), findsOneWidget);
     expect(find.text(AppStrings.yearsUnit), findsOneWidget);
-    expect(find.text(AppStrings.agePlaceholder), findsOneWidget);
     expect(find.byType(QaAgeInputField), findsOneWidget);
   });
 
@@ -327,11 +333,11 @@ void main() {
     button = tester.widget<CustomButton>(find.byType(CustomButton));
     expect(button.backgroundColor, AppColors.primaryBlue);
 
-    // 6. Tap Next -> advances to Step 6 (Marital status)
+    // 6. Tap Next -> advances to Step 6 (Family genetic history)
     await tester.tap(find.byType(CustomButton));
     await tester.pumpAndSettle();
 
-    expect(find.text(AppStrings.areYouMarried), findsOneWidget);
+    expect(find.text(AppStrings.familyGeneticHistory), findsOneWidget);
   });
 
   testWidgets('Back button on Step 5 navigates back to Step 4', (tester) async {
@@ -350,70 +356,13 @@ void main() {
   });
 
   testWidgets(
-      'PatientQaView Step 6 renders marital choices and advances to Step 7',
+      'PatientQaView Step 6 renders genetic diseases choices matching Frame 91:2792 and advances to Step 7',
       (tester) async {
     setStandardPhoneViewport(tester);
 
     await tester.pumpWidget(
       buildTestWidget(
         initialStep: 6,
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    // 1. Title
-    expect(find.text(AppStrings.areYouMarried), findsOneWidget);
-
-    // 2. Choices: Yes, No, Prefer Not To Say
-    expect(find.byType(QaChoiceCard), findsNWidgets(3));
-    expect(find.text(AppStrings.smokeYes), findsOneWidget);
-    expect(find.text(AppStrings.smokeNo), findsOneWidget);
-    expect(find.text(AppStrings.preferNotToSay), findsOneWidget);
-
-    // 3. Next button initially disabled
-    var button = tester.widget<CustomButton>(find.byType(CustomButton));
-    expect(button.backgroundColor, AppColors.disabledButton);
-
-    // 4. Select "Prefer Not To Say"
-    await tester.tap(find.text(AppStrings.preferNotToSay));
-    await tester.pumpAndSettle();
-
-    button = tester.widget<CustomButton>(find.byType(CustomButton));
-    expect(button.backgroundColor, AppColors.primaryBlue);
-
-    // 5. Tap Next -> advances to Step 7
-    await tester.tap(find.byType(CustomButton));
-    await tester.pumpAndSettle();
-
-    expect(find.text(AppStrings.familyGeneticHistory), findsOneWidget);
-    expect(find.text(AppStrings.familyGeneticHistoryGuidance), findsOneWidget);
-  });
-
-  testWidgets('Back button on Step 6 navigates back to Step 5', (tester) async {
-    setStandardPhoneViewport(tester);
-    await tester.pumpWidget(buildTestWidget(initialStep: 6));
-    await tester.pumpAndSettle();
-
-    expect(find.text(AppStrings.areYouMarried), findsOneWidget);
-
-    // Tap back button
-    await tester.tap(find.byType(InkWell).first);
-    await tester.pumpAndSettle();
-
-    // Should return to Step 5
-    expect(find.text(AppStrings.doYouHaveChronicDiseases), findsOneWidget);
-  });
-
-  testWidgets(
-      'PatientQaView Step 7 renders genetic diseases choices matching Frame 1:1563 and completes',
-      (tester) async {
-    setStandardPhoneViewport(tester);
-    bool nextInvoked = false;
-
-    await tester.pumpWidget(
-      buildTestWidget(
-        initialStep: 7,
-        onNextPressed: () => nextInvoked = true,
       ),
     );
     await tester.pumpAndSettle();
@@ -439,15 +388,16 @@ void main() {
     button = tester.widget<CustomButton>(find.byType(CustomButton));
     expect(button.backgroundColor, AppColors.primaryBlue);
 
-    // 5. Tap Next -> triggers completion callback
+    // 5. Tap Next -> advances to Step 7 (Marital status)
     await tester.tap(find.byType(CustomButton));
     await tester.pumpAndSettle();
-    expect(nextInvoked, isTrue);
+
+    expect(find.text(AppStrings.areYouMarried), findsOneWidget);
   });
 
-  testWidgets('Back button on Step 7 navigates back to Step 6', (tester) async {
+  testWidgets('Back button on Step 6 navigates back to Step 5', (tester) async {
     setStandardPhoneViewport(tester);
-    await tester.pumpWidget(buildTestWidget(initialStep: 7));
+    await tester.pumpWidget(buildTestWidget(initialStep: 6));
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.familyGeneticHistory), findsOneWidget);
@@ -456,7 +406,190 @@ void main() {
     await tester.tap(find.byType(InkWell).first);
     await tester.pumpAndSettle();
 
-    // Should return to Step 6
+    // Should return to Step 5
+    expect(find.text(AppStrings.doYouHaveChronicDiseases), findsOneWidget);
+  });
+
+  testWidgets(
+      'PatientQaView Step 7: answering No to Are you married finishes flow and does not show children question',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+    bool flowFinished = false;
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 7,
+        onNextPressed: () => flowFinished = true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // 1. Title
     expect(find.text(AppStrings.areYouMarried), findsOneWidget);
+
+    // 2. Choices: Yes, No
+    expect(find.byType(QaChoiceCard), findsNWidgets(2));
+    expect(find.text(AppStrings.smokeYes), findsOneWidget);
+    expect(find.text(AppStrings.smokeNo), findsOneWidget);
+
+    // 3. Select "No"
+    await tester.tap(find.text(AppStrings.smokeNo));
+    await tester.pumpAndSettle();
+
+    // 4. Tap Next -> finishes flow, children question is NOT displayed
+    await tester.tap(find.byType(CustomButton));
+    await tester.pumpAndSettle();
+
+    expect(flowFinished, isTrue);
+    expect(find.text(AppStrings.doYouHaveChildren), findsNothing);
+  });
+
+  testWidgets(
+      'PatientQaView Step 7: answering Yes to Are you married advances to Step 8 (Children)',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 7,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Select "Yes"
+    await tester.tap(find.text(AppStrings.smokeYes));
+    await tester.pumpAndSettle();
+
+    // Tap Next -> advances to Step 8
+    await tester.tap(find.byType(CustomButton));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.doYouHaveChildren), findsOneWidget);
+  });
+
+  testWidgets('Back button on Step 7 navigates back to Step 6', (tester) async {
+    setStandardPhoneViewport(tester);
+    await tester.pumpWidget(buildTestWidget(initialStep: 7));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.areYouMarried), findsOneWidget);
+
+    // Tap back button
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+
+    // Should return to Step 6
+    expect(find.text(AppStrings.familyGeneticHistory), findsOneWidget);
+  });
+
+  testWidgets(
+      'PatientQaView Step 8: selecting No and tapping Next finishes flow',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+    bool nextInvoked = false;
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 8,
+        onNextPressed: () => nextInvoked = true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.doYouHaveChildren), findsOneWidget);
+    expect(find.byType(QaChoiceCard), findsNWidgets(2));
+
+    // Select No
+    await tester.tap(find.text(AppStrings.smokeNo));
+    await tester.pumpAndSettle();
+
+    // Tap Next
+    await tester.tap(find.byType(CustomButton));
+    await tester.pumpAndSettle();
+
+    expect(nextInvoked, isTrue);
+  });
+
+  testWidgets(
+      'PatientQaView Step 8: selecting Yes and tapping Next advances to Step 9',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 8,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.doYouHaveChildren), findsOneWidget);
+
+    // Select Yes
+    await tester.tap(find.text(AppStrings.smokeYes));
+    await tester.pumpAndSettle();
+
+    // Tap Next
+    await tester.tap(find.byType(CustomButton));
+    await tester.pumpAndSettle();
+
+    // Advances to Step 9
+    expect(find.text(AppStrings.wouldYouLikeToAddChildren), findsOneWidget);
+    expect(find.text(AppStrings.addNow), findsOneWidget);
+    expect(find.text(AppStrings.maybeLater), findsOneWidget);
+  });
+
+  testWidgets('Back button on Step 8 navigates back to Step 7', (tester) async {
+    setStandardPhoneViewport(tester);
+    await tester.pumpWidget(buildTestWidget(initialStep: 8));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.doYouHaveChildren), findsOneWidget);
+
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.areYouMarried), findsOneWidget);
+  });
+
+  testWidgets(
+      'PatientQaView Step 9: tapping Add Now calls onAddChildrenNow and Maybe Later calls onMaybeLater',
+      (tester) async {
+    setStandardPhoneViewport(tester);
+    bool addNowCalled = false;
+    bool maybeLaterCalled = false;
+
+    await tester.pumpWidget(
+      buildTestWidget(
+        initialStep: 9,
+        onAddChildrenNow: () => addNowCalled = true,
+        onMaybeLater: () => maybeLaterCalled = true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.wouldYouLikeToAddChildren), findsOneWidget);
+
+    // Tap Add Now
+    await tester.tap(find.text(AppStrings.addNow));
+    await tester.pumpAndSettle();
+    expect(addNowCalled, isTrue);
+
+    // Tap Maybe Later
+    await tester.tap(find.text(AppStrings.maybeLater));
+    await tester.pumpAndSettle();
+    expect(maybeLaterCalled, isTrue);
+  });
+
+  testWidgets('Back button on Step 9 navigates back to Step 8', (tester) async {
+    setStandardPhoneViewport(tester);
+    await tester.pumpWidget(buildTestWidget(initialStep: 9));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.wouldYouLikeToAddChildren), findsOneWidget);
+
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.doYouHaveChildren), findsOneWidget);
   });
 }

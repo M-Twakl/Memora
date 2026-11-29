@@ -117,12 +117,12 @@ class _PersonaViewState extends State<PersonaView> {
 
                           const SizedBox(height: 12),
 
-                          // 2. Header Title & Subtitle (Figma Frame 1:1282)
+                          // 2. Header Title & Subtitle (Figma Frame 91:2394)
                           const PersonaHeaderSection(),
 
-                          const SizedBox(height: 110),
+                          const Spacer(),
 
-                          // 3. Persona Role Choice Cards (Figma Frame 1:1287)
+                          // 3. Persona Role Choice Cards (Figma Frame 91:2399)
                           PersonaChoiceCard(
                             label: AppStrings.patientRole,
                             isSelected:
@@ -141,9 +141,9 @@ class _PersonaViewState extends State<PersonaView> {
 
                           const Spacer(),
 
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 16),
 
-                          // 4. Action Button: "next" (Figma Frame 1:1281)
+                          // 4. Action Button: "next" (Figma Frame 91:2393)
                           CustomButton(
                             text: AppStrings.next,
                             onPressed: isNextEnabled ? _onNext : () {},
