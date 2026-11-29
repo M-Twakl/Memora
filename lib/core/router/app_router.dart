@@ -10,6 +10,12 @@ import 'package:memora/features/records/presentation/camera/views/camera_capture
 import 'package:memora/features/records/presentation/input_method/views/choose_input_method_view.dart';
 import 'package:memora/features/records/presentation/upload_file/views/upload_files_view.dart';
 import 'package:memora/features/records/presentation/ai_data_extraction/views/ai_data_extraction_view.dart';
+import 'package:memora/features/auth/presentation/identity/views/authenticate_id_view.dart';
+import 'package:memora/features/auth/presentation/identity/views/id_photo_action_required_view.dart';
+import 'package:memora/features/auth/presentation/identity/views/identity_photos_uploaded_done_view.dart';
+import 'package:memora/features/auth/presentation/identity/views/take_selfie_with_id_view.dart';
+import 'package:memora/features/auth/presentation/identity/views/uploading_photos_view.dart';
+import 'package:memora/features/auth/presentation/identity/views/verify_identity_step_view.dart';
 import 'package:memora/features/auth/presentation/login/views/login_view.dart';
 import 'package:memora/features/auth/presentation/patient_qa/views/children_details_view.dart';
 import 'package:memora/features/auth/presentation/patient_qa/views/patient_qa_view.dart';
@@ -118,6 +124,33 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.aiDataExtraction,
         builder: (context, state) => const AiDataExtractionView(),
+      ),
+      GoRoute(
+        path: AppRoutes.authenticateId,
+        builder: (context, state) => const AuthenticateIdView(),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyIdentityStep,
+        builder: (context, state) => const VerifyIdentityStepView(),
+      ),
+      GoRoute(
+        path: AppRoutes.idPhotoActionRequired,
+        builder: (context, state) {
+          final message = state.extra as String?;
+          return IdPhotoActionRequiredView(customRejectionMessage: message);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.takeSelfieWithId,
+        builder: (context, state) => const TakeSelfieWithIdView(),
+      ),
+      GoRoute(
+        path: AppRoutes.uploadingPhotos,
+        builder: (context, state) => const UploadingPhotosView(),
+      ),
+      GoRoute(
+        path: AppRoutes.identityPhotosUploadedDone,
+        builder: (context, state) => const IdentityPhotosUploadedDoneView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

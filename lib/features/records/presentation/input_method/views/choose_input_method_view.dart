@@ -53,12 +53,7 @@ class ChooseInputMethodView extends StatelessWidget {
     if (onSkipPressed != null) {
       onSkipPressed!();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Skipped adding past records.'),
-          duration: Duration(seconds: 2),
-        ),
-      );
+      context.push(AppRoutes.verifyIdentityStep);
     }
   }
 

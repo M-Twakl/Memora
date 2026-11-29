@@ -16,6 +16,12 @@ abstract class AppRoutes {
   static const String cameraPermissionDenied = '/camera-permission-denied';
   static const String uploadFile = '/upload-file';
   static const String aiDataExtraction = '/ai-data-extraction';
+  static const String authenticateId = '/authenticate-id';
+  static const String verifyIdentityStep = '/verify-identity-step';
+  static const String idPhotoActionRequired = '/id-photo-action-required';
+  static const String takeSelfieWithId = '/take-selfie-with-id';
+  static const String uploadingPhotos = '/uploading-photos';
+  static const String identityPhotosUploadedDone = '/identity-photos-uploaded-done';
   static const String verifyCode = '/verify-code';
   static const String authDone = '/done';
 }

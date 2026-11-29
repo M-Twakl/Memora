@@ -226,6 +226,71 @@ abstract class AppStrings {
       'Your details and consent are kept for this retry.';
   static const String backToDetails = 'Back to details';
 
+  // National ID Authentication Section (Figma Frames 1:1899, 1:1944, 1:1957, 1:1973, 1:2030)
+  static const String uploadYourIdTitle = 'upload your ID';
+  static const String uploadYourIdSubtitle =
+      'Upload a clear photo of the front and back of your national ID card.';
+  static const String frontOfId = 'Front of ID';
+  static const String backOfId = 'Back of ID';
+  static const String tapToUploadPhoto = 'Tap to upload a photo';
+  static const String tapToTakePhoto = 'Tap to take a photo';
+  static const String tipFlatSurface = 'Place the card on a flat surface';
+  static const String tipReadableText = 'Make sure all the text is readable';
+  static const String tipAvoidGlare = 'Avoid glare and shadows';
+  static const String verifyYourIdentityTitle = 'Verify Your Identity';
+  static const String verifyYourIdentitySubtitle =
+      'Now, we just need to make sure it’s really you.';
+  static const String frontOfIdAdded = 'Front of ID added';
+  static const String backOfIdAdded = 'Back of ID added';
+  static const String replacePhoto = 'Replace photo';
+  static const String bothSidesRequired =
+      'Both sides are required. Add the back of your ID to continue.';
+
+  // Action Required / Retake ID Screen (Figma Frame 1:2004)
+  static const String retakeYourIdPhotoTitle = 'Retake Your ID Photo';
+  static const String retakeYourIdPhotoSubtitle =
+      'We couldn’t read the text on your ID photo. Identity verification needs a clearer photo before it can continue.';
+  static const String actionRequired = 'Action required';
+  static const String idPhotoRejectedNotice =
+      'ID photo rejected: text is blurry or obscured by glare.';
+  static const String tipKeepCornersVisible =
+      'Keep all four corners visible and text in focus';
+  static const String tipGoodLighting =
+      'Use good lighting; avoid glare and shadows';
+  static const String retakeIdPhotoButton = 'Retake ID Photo';
+  static const String backToIdPhotos = 'Back to ID photos';
+
+  // Selfie with ID Screen (Figma Frame 1:2030)
+  static const String takeSelfieWithIdTitle = 'Take A Selfie With Your ID';
+  static const String takeSelfieWithIdSubtitle =
+      'Hold your ID next to your face so we can see both clearly.';
+  static const String selfieWithYourId = 'Selfie With Your ID';
+  static const String selfieAdded = 'Selfie with your ID added';
+  static const String tipLookStraight = 'Look straight at the camera';
+  static const String tipKeepIdVisible =
+      'Keep your ID fully visible and readable';
+  static const String tipUseGoodLighting = 'Use good lighting';
+  static const String authenticate = 'Authenticate';
+  static const String selfieRequired =
+      'Please take or upload a selfie with your ID to continue.';
+
+  // Uploading Photos State (Figma Frames 1:2065 & 1:2095)
+  static const String uploadingYourPhotosTitle = 'Uploading Your Photos';
+  static const String uploadingYourPhotosSubtitle =
+      'Your photos are still transferring. Keep Memora open until the upload is complete.';
+  static const String sendingPhotos = 'Sending photos';
+  static const String transferred = 'Transferred';
+  static const String waiting = 'Waiting';
+  static const String uploadingDisclaimer =
+      'Verification hasn’t started yet. Uploading is not identity approval.';
+  static const String uploadingButton = 'Uploading...';
+
+  // Photos Uploaded / Done Screen (Figma Frame 1:1957)
+  static const String photosUploadedTitle = 'Photos Uploaded';
+  static const String photosUploadedSubtitle =
+      'We are reviewing them now. You will get a notification once the clinic confirms it is you.';
+  static const String underReview = 'Under review';
+
   // Forgot Password Screen (Figma Frame 1:1085)
   static const String forgotPasswordTitle = 'forgot password';
   static const String forgotPasswordSubtitle =

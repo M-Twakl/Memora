@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memora/core/constants/app_assets.dart';
 import 'package:memora/core/constants/app_strings.dart';
+import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/core/theme/app_colors.dart';
 import 'package:memora/features/records/domain/models/uploaded_file_item.dart';
 import 'package:memora/shared/widgets/adaptive_layout.dart';
@@ -175,6 +176,8 @@ class _UploadFilesViewState extends State<UploadFilesView> {
     if (!_isConfirmEnabled) return;
     if (widget.onConfirmAndSave != null) {
       widget.onConfirmAndSave!(_files);
+    } else {
+      context.push(AppRoutes.verifyIdentityStep);
     }
   }
 

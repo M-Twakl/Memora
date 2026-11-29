@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memora/core/constants/app_assets.dart';
 import 'package:memora/core/constants/app_strings.dart';
+import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/core/theme/app_colors.dart';
 import 'package:memora/core/utils/validators.dart';
 import 'package:memora/features/records/domain/models/clinic_item.dart';
@@ -168,8 +169,8 @@ class _AiDataExtractionViewState extends State<AiDataExtractionView> {
     } else if (_currentStep == 4) {
       if (widget.onDone != null) {
         widget.onDone!();
-      } else if (context.canPop()) {
-        context.pop();
+      } else {
+        context.push(AppRoutes.verifyIdentityStep);
       }
     } else if (_currentStep == 5) {
       // Retry sending from failure screen (Frame 91:3030)
