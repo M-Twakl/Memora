@@ -15,6 +15,7 @@ abstract class AppRoutes {
   static const String scanDocuments = '/scan-documents';
   static const String cameraPermissionDenied = '/camera-permission-denied';
   static const String uploadFile = '/upload-file';
+  static const String aiDataExtraction = '/ai-data-extraction';
   static const String verifyCode = '/verify-code';
   static const String authDone = '/done';
 }

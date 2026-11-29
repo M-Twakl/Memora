@@ -8,6 +8,7 @@ import 'package:memora/features/records/presentation/camera/views/camera_access_
 import 'package:memora/features/records/presentation/camera/views/camera_capture_view.dart';
 import 'package:memora/features/records/presentation/input_method/views/choose_input_method_view.dart';
 import 'package:memora/features/records/presentation/upload_file/views/upload_files_view.dart';
+import 'package:memora/features/records/presentation/ai_data_extraction/views/ai_data_extraction_view.dart';
 import 'package:memora/features/auth/presentation/login/views/login_view.dart';
 import 'package:memora/features/auth/presentation/patient_qa/views/children_details_view.dart';
 import 'package:memora/features/auth/presentation/patient_qa/views/patient_qa_view.dart';
@@ -109,6 +110,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.uploadFile,
         builder: (context, state) => const UploadFilesView(),
+      ),
+      GoRoute(
+        path: AppRoutes.aiDataExtraction,
+        builder: (context, state) => const AiDataExtractionView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

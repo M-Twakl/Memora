@@ -173,6 +173,59 @@ abstract class AppStrings {
       'We couldn’t read this PDF. It may be corrupt. Try again or choose a new copy.';
   static const String filesNeedAttention = 'files need attention';
 
+  // AI Data Extraction / Clinic Request Flow (Figma Frames 91:2402, 91:2436, 91:2480, 91:2512, 91:2965, 91:2997, 91:3027)
+  static const String whichClinicTitle = 'Which clinic should we ask?';
+  static const String whichClinicSubtitle =
+      'Choose one or more clinics that have your records.';
+  static const String searchByClinicName = 'Search by clinic name';
+  static const String addClinicManually = '+ Add a clinic manually';
+  static const String lastVisit = 'Last visit';
+  static const String whatShouldTheySendTitle = 'What should they send?';
+  static const String whatShouldTheySendSubtitle =
+      'Pick what you want added to your record.';
+  static const String everything = 'Everything';
+  static const String vaccinationRecords = 'Vaccination records';
+  static const String labResults = 'Lab results';
+  static const String imaging = 'Imaging';
+  static const String visitNotes = 'Visit notes';
+  static const String prescriptions = 'Prescriptions';
+  static const String dateRange = 'Date Range';
+  static const String lastYear = 'Last Year';
+  static const String last5Years = 'Last 5 Year';
+  static const String allTime = 'All Time';
+  static const String confirmYourDetailsTitle = 'Confirm your details';
+  static const String confirmYourDetailsSubtitle =
+      'The clinic uses these to find your records.';
+  static const String dateOfBirth = 'Date of birth';
+  static const String phoneUsedAtClinic = 'Phone number used at the clinic';
+  static const String clinicConsentStatement =
+      'I allow this clinic to share my records with this app.';
+  static const String sendRequest = 'Send Request';
+  static const String enterValidDateOfBirth =
+      'Enter a valid date in DD / MM / YYYY format.';
+  static const String giveConsentError =
+      'Give consent before we can send your request.';
+  static const String noClinicsFoundTitle = 'No clinics found';
+  static const String clearSearch = 'Clear search';
+  static const String noClinicsSelectedGuidance =
+      'No clinics selected. Choose a clinic to continue.';
+  static const String requestSentTitle = 'Request sent';
+  static const String requestSentSubtitle =
+      'We will notify you when your records arrive.';
+  static const String requested = 'Requested';
+  static const String sentToTheClinics = 'Sent to the clinics';
+  static const String received = 'Received';
+  static const String waitingForClinic = 'Waiting for the clinic';
+  static const String addedToYourRecord = 'Added to your record';
+  static const String weWillGetNotification = 'We will get a notification';
+  static const String requestNotSentTitle = 'Request not sent';
+  static const String requestNotSentSubtitle =
+      'We couldn’t send your request. Check your connection and try again. Nothing has been sent to your clinics.';
+  static const String yourSelectedClinics = 'Your selected clinics';
+  static const String retainedDetailsGuidance =
+      'Your details and consent are kept for this retry.';
+  static const String backToDetails = 'Back to details';
+
   // Forgot Password Screen (Figma Frame 1:1085)
   static const String forgotPasswordTitle = 'forgot password';
   static const String forgotPasswordSubtitle =

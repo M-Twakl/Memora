@@ -94,7 +94,7 @@ class ChooseInputMethodView extends StatelessWidget {
     if (onAskClinicsToSend != null) {
       onAskClinicsToSend!();
     } else {
-      // Future clinic request flow
+      context.push(AppRoutes.aiDataExtraction);
     }
   }
 
