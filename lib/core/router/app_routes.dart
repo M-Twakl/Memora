@@ -9,6 +9,8 @@ abstract class AppRoutes {
   static const String register = '/register';
   static const String persona = '/persona';
   static const String patientQa = '/patient-qa';
+  static const String chooseInputMethod = '/choose-input-method';
+  static const String childrenDetails = '/children-details';
   static const String verifyCode = '/verify-code';
   static const String authDone = '/done';
 }
