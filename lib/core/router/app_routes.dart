@@ -20,6 +20,8 @@ abstract class AppRoutes {
   static const String verifyIdentityStep = '/verify-identity-step';
   static const String idPhotoActionRequired = '/id-photo-action-required';
   static const String takeSelfieWithId = '/take-selfie-with-id';
+  static const String uploadingPhotos = '/uploading-photos';
+  static const String identityPhotosUploadedDone = '/identity-photos-uploaded-done';
   static const String verifyCode = '/verify-code';
   static const String authDone = '/done';
 }

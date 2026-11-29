@@ -80,7 +80,7 @@ class _TakeSelfieWithIdViewState extends State<TakeSelfieWithIdView> {
     if (widget.onAuthenticate != null) {
       widget.onAuthenticate!(_selfieImage);
     } else {
-      // Future uploading progress & review flow (Frames 1:2065, 1:2095, 1:1957)
+      context.push(AppRoutes.uploadingPhotos);
     }
   }
 

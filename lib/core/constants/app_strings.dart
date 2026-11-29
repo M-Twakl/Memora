@@ -274,6 +274,23 @@ abstract class AppStrings {
   static const String selfieRequired =
       'Please take or upload a selfie with your ID to continue.';
 
+  // Uploading Photos State (Figma Frames 1:2065 & 1:2095)
+  static const String uploadingYourPhotosTitle = 'Uploading Your Photos';
+  static const String uploadingYourPhotosSubtitle =
+      'Your photos are still transferring. Keep Memora open until the upload is complete.';
+  static const String sendingPhotos = 'Sending photos';
+  static const String transferred = 'Transferred';
+  static const String waiting = 'Waiting';
+  static const String uploadingDisclaimer =
+      'Verification hasn’t started yet. Uploading is not identity approval.';
+  static const String uploadingButton = 'Uploading...';
+
+  // Photos Uploaded / Done Screen (Figma Frame 1:1957)
+  static const String photosUploadedTitle = 'Photos Uploaded';
+  static const String photosUploadedSubtitle =
+      'We are reviewing them now. You will get a notification once the clinic confirms it is you.';
+  static const String underReview = 'Under review';
+
   // Forgot Password Screen (Figma Frame 1:1085)
   static const String forgotPasswordTitle = 'forgot password';
   static const String forgotPasswordSubtitle =
