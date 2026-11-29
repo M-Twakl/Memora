@@ -2,4 +2,5 @@
 <resources>
     <color name="splash_background">#FEFEFE</color>
     <color name="memora_primary">#047DF2</color>
+	<color name="ic_launcher_background">#FEFEFE</color>
 </resources>
