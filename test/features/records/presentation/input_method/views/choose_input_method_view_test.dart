@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:memora/core/constants/app_strings.dart';
 import 'package:memora/features/records/presentation/input_method/views/choose_input_method_view.dart';
 import 'package:memora/shared/widgets/custom_button.dart';
@@ -13,6 +14,7 @@ void main() {
     VoidCallback? onAskClinicsToSend,
     VoidCallback? onSkipPressed,
     VoidCallback? onBackPressed,
+    Future<List<XFile>?> Function()? galleryPickerHandler,
   }) {
     return MaterialApp(
       home: ChooseInputMethodView(
@@ -23,6 +25,7 @@ void main() {
         onAskClinicsToSend: onAskClinicsToSend,
         onSkipPressed: onSkipPressed,
         onBackPressed: onBackPressed,
+        galleryPickerHandler: galleryPickerHandler,
       ),
     );
   }
@@ -121,5 +124,25 @@ void main() {
     await tester.tap(find.byType(InkWell).first);
     await tester.pumpAndSettle();
     expect(backCalled, isTrue);
+  });
+
+  testWidgets('Triggering gallery selection invokes galleryPickerHandler', (tester) async {
+    setStandardPhoneViewport(tester);
+
+    bool galleryPicked = false;
+    await tester.pumpWidget(
+      buildTestWidget(
+        galleryPickerHandler: () async {
+          galleryPicked = true;
+          return [XFile('/test/image.jpg')];
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(AppStrings.chooseFromGallery));
+    await tester.pumpAndSettle();
+
+    expect(galleryPicked, isTrue);
   });
 }

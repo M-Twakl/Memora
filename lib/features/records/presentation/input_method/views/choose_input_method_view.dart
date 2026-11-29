@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:memora/core/constants/app_assets.dart';
 import 'package:memora/core/constants/app_strings.dart';
 import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/core/theme/app_colors.dart';
 import 'package:memora/features/auth/presentation/patient_qa/widgets/patient_qa_progress_bar.dart';
+import 'package:memora/features/records/domain/models/uploaded_file_item.dart';
 import 'package:memora/shared/widgets/adaptive_layout.dart';
 import 'package:memora/shared/widgets/custom_button.dart';
 
@@ -25,6 +27,7 @@ class ChooseInputMethodView extends StatelessWidget {
   final VoidCallback? onAskClinicsToSend;
   final VoidCallback? onSkipPressed;
   final VoidCallback? onBackPressed;
+  final Future<List<XFile>?> Function()? galleryPickerHandler;
 
   const ChooseInputMethodView({
     super.key,
@@ -35,6 +38,7 @@ class ChooseInputMethodView extends StatelessWidget {
     this.onAskClinicsToSend,
     this.onSkipPressed,
     this.onBackPressed,
+    this.galleryPickerHandler,
   });
 
   void _handleBack(BuildContext context) {
@@ -82,11 +86,39 @@ class ChooseInputMethodView extends StatelessWidget {
     }
   }
 
-  void _handleGallery(BuildContext context) {
+  void _handleGallery(BuildContext context) async {
     if (onChooseFromGallery != null) {
       onChooseFromGallery!();
-    } else {
-      // Future gallery flow
+      return;
+    }
+
+    try {
+      List<XFile>? pickedFiles;
+      if (galleryPickerHandler != null) {
+        pickedFiles = await galleryPickerHandler!();
+      } else {
+        final picker = ImagePicker();
+        pickedFiles = await picker.pickMultiImage();
+      }
+
+      if (pickedFiles != null && pickedFiles.isNotEmpty && context.mounted) {
+        final uploadedItems = pickedFiles.map((xFile) {
+          return UploadedFileItem(
+            id: '${DateTime.now().millisecondsSinceEpoch}_${xFile.name}',
+            name: xFile.name,
+            path: xFile.path,
+            status: UploadFileStatus.completed,
+            progress: 1.0,
+          );
+        }).toList();
+
+        context.push(
+          AppRoutes.uploadFile,
+          extra: uploadedItems,
+        );
+      }
+    } catch (_) {
+      // User cancelled or picker failed
     }
   }
 

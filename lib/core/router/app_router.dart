@@ -4,6 +4,7 @@ import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/features/auth/presentation/forgot_password/views/forgot_password_view.dart';
 import 'package:memora/features/auth/presentation/forgot_password/views/new_password_view.dart';
 import 'package:memora/features/auth/presentation/gateway/views/auth_gateway_view.dart';
+import 'package:memora/features/records/domain/models/uploaded_file_item.dart';
 import 'package:memora/features/records/presentation/camera/views/camera_access_denied_view.dart';
 import 'package:memora/features/records/presentation/camera/views/camera_capture_view.dart';
 import 'package:memora/features/records/presentation/input_method/views/choose_input_method_view.dart';
@@ -109,7 +110,10 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.uploadFile,
-        builder: (context, state) => const UploadFilesView(),
+        builder: (context, state) {
+          final initialFiles = state.extra as List<UploadedFileItem>?;
+          return UploadFilesView(initialFiles: initialFiles);
+        },
       ),
       GoRoute(
         path: AppRoutes.aiDataExtraction,
