@@ -25,6 +25,9 @@ import 'package:memora/features/auth/presentation/shared/views/auth_done_view.da
 import 'package:memora/features/auth/presentation/verification/views/verify_code_view.dart';
 import 'package:memora/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:memora/features/splash/presentation/views/splash_view.dart';
+import 'package:memora/features/home/presentation/views/home_view.dart';
+import 'package:memora/features/home/presentation/views/home_loading_view.dart';
+import 'package:memora/features/home/presentation/views/home_offline_view.dart';
 
 /// Top-level GoRouter instance configuration.
 class AppRouter {
@@ -151,6 +154,18 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.identityPhotosUploadedDone,
         builder: (context, state) => const IdentityPhotosUploadedDoneView(),
+      ),
+      GoRoute(
+        path: AppRoutes.home,
+        builder: (context, state) => const HomeView(),
+      ),
+      GoRoute(
+        path: AppRoutes.homeLoading,
+        builder: (context, state) => const HomeLoadingView(),
+      ),
+      GoRoute(
+        path: AppRoutes.homeOffline,
+        builder: (context, state) => const HomeOfflineView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

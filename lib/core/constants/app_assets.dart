@@ -48,6 +48,22 @@ abstract class AppAssets {
   static const String icCloudUpload = '$iconsPath/ic_cloud_upload.svg';
   static const String icCheckLarge = '$iconsPath/ic_check_large.svg';
 
+  // Home Screen & Bottom Navigation (Figma Frames 1:2868, 1:2238, 1:2194)
+  static const String icQrCode = '$iconsPath/ic_qr_code.svg';
+  static const String icNotificationBell = '$iconsPath/ic_notification_bell.svg';
+  static const String icWifiOff = '$iconsPath/ic_wifi_off.svg';
+  static const String icStar = '$iconsPath/ic_star.svg';
+  static const String icMapPin = '$iconsPath/ic_map_pin.svg';
+  static const String icBriefcase = '$iconsPath/ic_briefcase.svg';
+  static const String icMessageCircle = '$iconsPath/ic_message_circle.svg';
+  static const String icBookmark = '$iconsPath/ic_bookmark.svg';
+  static const String icNavHome = '$iconsPath/ic_nav_home.svg';
+  static const String icNavDoctor = '$iconsPath/ic_nav_doctor.svg';
+  static const String icNavChat = '$iconsPath/ic_nav_chat.svg';
+  static const String icNavDonation = '$iconsPath/ic_nav_donation.svg';
+  static const String icNavProfile = '$iconsPath/ic_nav_profile.svg';
+  static const String donationSamplePost = '$imagesPath/donation_sample_post.png';
+
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';
   static const String onboardingIllustration2 = '$svgsPath/onboarding_illustration_2.svg';

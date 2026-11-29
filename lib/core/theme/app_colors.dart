@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 abstract class AppColors {
   // Brand Colors
   static const Color primaryBlue = Color(0xFF047DF2);
+  static const Color primary = primaryBlue;
+  static const Color primarySoft = Color(0xFFE5F2FE);
   static const Color darkBlue = Color(0xFF0347C4);
   static const Color lightBlue = Color(0xFF81BEF9);
   static const Color accentPink = Color(0xFFD20B68);
@@ -11,6 +13,8 @@ abstract class AppColors {
   // Backgrounds & Surface
   static const Color splashBackground = Color(0xFFFEFEFE);
   static const Color scaffoldBackground = Color(0xFFFEFEFE);
+  static const Color background = Color(0xFFF8FAFC);
+  static const Color surface = Color(0xFFFFFFFF);
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
 
@@ -38,6 +42,7 @@ abstract class AppColors {
 
   // Auth Notices & States (Figma Frames 1:908 & 1:954 & 1:1126)
   static const Color errorRed = Color(0xFFD22B2B);
+  static const Color error = errorRed;
   static const Color errorBackground = Color(0xFFFFF4F3);
   static const Color infoBackground = Color(0xFFEFF8FF);
   static const Color submittingText = Color(0xFF828282);

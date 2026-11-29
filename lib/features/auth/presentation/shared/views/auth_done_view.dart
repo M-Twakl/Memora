@@ -71,7 +71,7 @@ class AuthDoneView extends StatelessWidget {
                 // Primary Done Button (Figma Node 1:906)
                 CustomButton(
                   text: AppStrings.done,
-                  onPressed: onDonePressed ?? () => context.go(AppRoutes.splash),
+                  onPressed: onDonePressed ?? () => context.go(AppRoutes.home),
                   height: 56.0,
                   borderRadius: 40.0,
                   backgroundColor: AppColors.primaryBlue,

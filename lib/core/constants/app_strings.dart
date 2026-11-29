@@ -367,4 +367,46 @@ abstract class AppStrings {
   static const String verifiedSubtitle =
       'Your account has been verified. You’re all set to continue.';
   static const String done = 'Done';
+
+  // Home Screen, Loading & Offline States (Figma Frames 1:2868, 1:2238, 1:2194)
+  static const String homeHelloPrefix = 'Hello, ';
+  static const String defaultUserName = 'Noah';
+  static const String defaultLocation = 'Mansoura, Dakahlia, Egypt';
+  static const String finishHealthQuestionsPrompt = 'Finish your health questions';
+  static const String finishQuestionsEstimate = 'Takes 1 min';
+  static const String yourHealthDiary = 'Your Health Diary';
+  static const String healthDiarySubtitle =
+      'Log your daily health updates to help your doctors understand your condition better';
+  static const String addNew = 'Add New';
+  static const String lastUpdatedYesterday = 'Last updated Yesterday';
+  static const String lastUpdatedPrefix = 'Last updated ';
+  static const String seeAll = 'See all';
+  static const String lastVisitedDoctors = 'Last Visited Doctors';
+  static const String onlineDoctors = 'Online Doctors';
+  static const String doctorsNearYou = 'Doctors Near You';
+  static const String recommendedDoctors = 'Recommended Doctors';
+  static const String viewProfile = 'View Profile';
+  static const String casesNeedYourHelp = 'Cases Need Your Help';
+  static const String donateNow = 'Donate Now';
+  static const String seeMore = '...See More';
+  static const String seeLess = ' See Less';
+  static const String kmAwaySuffix = 'km away';
+  static const String yrsExperienceSuffix = 'yrs experience';
+
+  // Bottom Navigation Items
+  static const String navHome = 'Home';
+  static const String navDoctors = 'Doctors';
+  static const String navChat = 'Chat';
+  static const String navDonation = 'Donation';
+  static const String navProfile = 'Profile';
+
+  // Home Offline State (Figma Frame 1:2194)
+  static const String offlineHealthDiaryMessage =
+      'We couldn’t load your diary. Reconnect to see your health updates.';
+  static const String addNewUnavailableOffline = 'Add New · Unavailable offline';
+  static const String unableToLoadHomeTitle = 'Unable To Load Home';
+  static const String unableToLoadHomeSubtitle =
+      'You appear to be offline. Connect to Wi-Fi or mobile data, then try again.';
+  static const String offlineFooterNotice =
+      'Records and doctor recommendations aren’t available until your connection is restored.';
 }

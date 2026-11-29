@@ -35,7 +35,7 @@ class IdentityPhotosUploadedDoneView extends StatelessWidget {
     if (onDonePressed != null) {
       onDonePressed!();
     } else {
-      context.go(AppRoutes.login);
+      context.go(AppRoutes.home);
     }
   }
 

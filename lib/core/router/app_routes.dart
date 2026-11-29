@@ -24,4 +24,7 @@ abstract class AppRoutes {
   static const String identityPhotosUploadedDone = '/identity-photos-uploaded-done';
   static const String verifyCode = '/verify-code';
   static const String authDone = '/done';
+  static const String home = '/home';
+  static const String homeLoading = '/home-loading';
+  static const String homeOffline = '/home-offline';
 }
