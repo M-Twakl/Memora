@@ -4,7 +4,9 @@ import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/features/auth/presentation/forgot_password/views/forgot_password_view.dart';
 import 'package:memora/features/auth/presentation/forgot_password/views/new_password_view.dart';
 import 'package:memora/features/auth/presentation/gateway/views/auth_gateway_view.dart';
-import 'package:memora/features/auth/presentation/input_method/views/choose_input_method_view.dart';
+import 'package:memora/features/records/presentation/camera/views/camera_access_denied_view.dart';
+import 'package:memora/features/records/presentation/camera/views/camera_capture_view.dart';
+import 'package:memora/features/records/presentation/input_method/views/choose_input_method_view.dart';
 import 'package:memora/features/auth/presentation/login/views/login_view.dart';
 import 'package:memora/features/auth/presentation/patient_qa/views/children_details_view.dart';
 import 'package:memora/features/auth/presentation/patient_qa/views/patient_qa_view.dart';
@@ -90,6 +92,18 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.chooseInputMethod,
         builder: (context, state) => const ChooseInputMethodView(),
+      ),
+      GoRoute(
+        path: AppRoutes.cameraCapture,
+        builder: (context, state) => const CameraCaptureView(),
+      ),
+      GoRoute(
+        path: AppRoutes.scanDocuments,
+        builder: (context, state) => const CameraCaptureView(),
+      ),
+      GoRoute(
+        path: AppRoutes.cameraPermissionDenied,
+        builder: (context, state) => const CameraAccessDeniedView(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

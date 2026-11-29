@@ -139,6 +139,17 @@ abstract class AppStrings {
   static const String skipForNow = 'Skip for now';
   static const String skipQuestions = 'Skip Questions';
 
+  // Camera & Access Denied Screen (Figma Frames 91:2834 & 91:3084)
+  static const String cameraAccessOffTitle = 'Camera access is off';
+  static const String cameraAccessOffSupporting =
+      'Memora needs camera access to scan your documents. Allow access in your phone’s Settings, then return here.';
+  static const String settingsGuidance = 'Settings → Memora → Camera';
+  static const String openSettings = 'Open Settings';
+  static const String uploadFileInstead = 'Upload a file instead';
+  static const String uploadFileGuidance =
+      'You can still add a PDF, JPG or PNG without using the camera.';
+  static const String cameraUnavailable = 'Camera unavailable';
+
   // Forgot Password Screen (Figma Frame 1:1085)
   static const String forgotPasswordTitle = 'forgot password';
   static const String forgotPasswordSubtitle =

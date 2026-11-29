@@ -34,6 +34,9 @@ abstract class AppAssets {
   static const String icInfoCircle = '$iconsPath/ic_info_circle.svg';
   static const String icVerifiedBadge = '$iconsPath/ic_verified_badge.svg';
 
+  // Records & Capture Icons
+  static const String icCameraOff = '$iconsPath/ic_camera_off.svg';
+
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';
   static const String onboardingIllustration2 = '$svgsPath/onboarding_illustration_2.svg';

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:memora/core/constants/app_assets.dart';
 import 'package:memora/core/constants/app_strings.dart';
+import 'package:memora/core/router/app_routes.dart';
 import 'package:memora/core/theme/app_colors.dart';
 import 'package:memora/features/auth/presentation/patient_qa/widgets/patient_qa_progress_bar.dart';
 import 'package:memora/shared/widgets/adaptive_layout.dart';
@@ -54,6 +55,46 @@ class ChooseInputMethodView extends StatelessWidget {
           duration: Duration(seconds: 2),
         ),
       );
+    }
+  }
+
+  void _handleScan(BuildContext context) {
+    if (onScanDocuments != null) {
+      onScanDocuments!();
+    } else {
+      context.push(AppRoutes.scanDocuments);
+    }
+  }
+
+  void _handleCamera(BuildContext context) {
+    if (onTakePhoto != null) {
+      onTakePhoto!();
+    } else {
+      context.push(AppRoutes.cameraCapture);
+    }
+  }
+
+  void _handleUpload(BuildContext context) {
+    if (onUploadFile != null) {
+      onUploadFile!();
+    } else {
+      context.push(AppRoutes.uploadFile);
+    }
+  }
+
+  void _handleGallery(BuildContext context) {
+    if (onChooseFromGallery != null) {
+      onChooseFromGallery!();
+    } else {
+      // Future gallery flow
+    }
+  }
+
+  void _handleClinics(BuildContext context) {
+    if (onAskClinicsToSend != null) {
+      onAskClinicsToSend!();
+    } else {
+      // Future clinic request flow
     }
   }
 
@@ -135,7 +176,7 @@ class ChooseInputMethodView extends StatelessWidget {
                           // 4. Action Buttons (Frame 135)
                           CustomButton(
                             text: AppStrings.scanDocuments,
-                            onPressed: onScanDocuments ?? () {},
+                            onPressed: () => _handleScan(context),
                             height: 56.0,
                             borderRadius: 40.0,
                             backgroundColor: AppColors.primaryBlue,
@@ -144,7 +185,7 @@ class ChooseInputMethodView extends StatelessWidget {
                           const SizedBox(height: 16),
                           CustomButton(
                             text: AppStrings.takePhoto,
-                            onPressed: onTakePhoto ?? () {},
+                            onPressed: () => _handleCamera(context),
                             height: 56.0,
                             borderRadius: 40.0,
                             backgroundColor: AppColors.primaryBlue,
@@ -153,7 +194,7 @@ class ChooseInputMethodView extends StatelessWidget {
                           const SizedBox(height: 16),
                           CustomButton(
                             text: AppStrings.uploadFile,
-                            onPressed: onUploadFile ?? () {},
+                            onPressed: () => _handleUpload(context),
                             height: 56.0,
                             borderRadius: 40.0,
                             backgroundColor: AppColors.primaryBlue,
@@ -162,7 +203,7 @@ class ChooseInputMethodView extends StatelessWidget {
                           const SizedBox(height: 16),
                           CustomButton(
                             text: AppStrings.chooseFromGallery,
-                            onPressed: onChooseFromGallery ?? () {},
+                            onPressed: () => _handleGallery(context),
                             height: 56.0,
                             borderRadius: 40.0,
                             backgroundColor: AppColors.primaryBlue,
@@ -171,7 +212,7 @@ class ChooseInputMethodView extends StatelessWidget {
                           const SizedBox(height: 16),
                           CustomButton(
                             text: AppStrings.askClinicsToSend,
-                            onPressed: onAskClinicsToSend ?? () {},
+                            onPressed: () => _handleClinics(context),
                             height: 56.0,
                             borderRadius: 40.0,
                             backgroundColor: AppColors.primaryBlue,
