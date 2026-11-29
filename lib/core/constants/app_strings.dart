@@ -150,6 +150,29 @@ abstract class AppStrings {
       'You can still add a PDF, JPG or PNG without using the camera.';
   static const String cameraUnavailable = 'Camera unavailable';
 
+  // Upload Files Screen (Figma Frames 91:3103, 91:2849, 91:3051)
+  static const String uploadFileTitle = 'Upload a file';
+  static const String uploadFileSubtitle =
+      'PDF, JPG or PNG. You can add several.';
+  static const String tapToChooseFiles = 'Tap to choose files';
+  static const String fromPhoneOrCloud = 'From your phone or cloud';
+  static const String selected = 'selected';
+  static const String noFilesSelectedYet = 'No files selected yet';
+  static const String chooseFileToGetStarted =
+      'Choose a PDF, JPG or PNG from your phone or cloud to get started.';
+  static const String reviewFilesBeforeSaving =
+      'You’ll review your files before saving.';
+  static const String confirmAndSave = 'Confirm & Save';
+  static const String remove = 'Remove';
+  static const String replaceFile = 'Replace file';
+  static const String retryReplace = 'Retry · Replace';
+  static const String noValidFilesReady = 'No valid files are ready to save.';
+  static const String unsupportedFileTypeMessage =
+      'Unsupported file type. Choose a PDF, JPG or PNG instead.';
+  static const String corruptPdfMessage =
+      'We couldn’t read this PDF. It may be corrupt. Try again or choose a new copy.';
+  static const String filesNeedAttention = 'files need attention';
+
   // Forgot Password Screen (Figma Frame 1:1085)
   static const String forgotPasswordTitle = 'forgot password';
   static const String forgotPasswordSubtitle =

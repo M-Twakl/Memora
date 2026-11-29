@@ -36,6 +36,8 @@ abstract class AppAssets {
 
   // Records & Capture Icons
   static const String icCameraOff = '$iconsPath/ic_camera_off.svg';
+  static const String icUpload = '$iconsPath/ic_upload.svg';
+  static const String icCheck = '$iconsPath/ic_check.svg';
 
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';
