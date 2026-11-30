@@ -13,7 +13,6 @@ import '../widgets/finish_questions_banner.dart';
 import '../widgets/health_diary_card_section.dart';
 import '../widgets/home_header_section.dart';
 import '../widgets/medical_categories_section.dart';
-import '../../../../shared/widgets/animated_bottom_navigation_bar.dart';
 
 /// Main Home Dashboard Screen matching Figma Frame 1:2868 (390 x 2205).
 class HomeView extends StatefulWidget {
@@ -34,10 +33,7 @@ class HomeView extends StatefulWidget {
     this.onQrTap,
     this.onNotificationTap,
     this.onProfileTap,
-    this.showBottomNav = true,
   });
-
-  final bool showBottomNav;
 
   final UserProfileHeader? profile;
   final HealthDiaryItem? healthDiary;
@@ -61,7 +57,6 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
   int _selectedCategoryIndex = 0;
-  int _currentNavIndex = 0;
 
   static const List<String> _defaultCategories = [
     'All',
@@ -150,7 +145,10 @@ class _HomeViewState extends State<HomeView> {
             // Scrollable Content
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.only(top: 16, bottom: 24),
+                padding: EdgeInsets.only(
+                  top: 16,
+                  bottom: MediaQuery.paddingOf(context).bottom + 96,
+                ),
                 children: [
                   // Finish Questions Prompt
                   FinishQuestionsBanner(
@@ -219,19 +217,6 @@ class _HomeViewState extends State<HomeView> {
           ],
         ),
       ),
-      bottomNavigationBar: widget.showBottomNav
-          ? AnimatedBottomNavigationBar(
-              currentIndex: _currentNavIndex,
-              onTap: (index) {
-                setState(() {
-                  _currentNavIndex = index;
-                });
-                if (index == 1) {
-                  context.push(AppRoutes.findDoctor);
-                }
-              },
-            )
-          : null,
     );
   }
 }

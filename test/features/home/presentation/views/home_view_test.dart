@@ -45,9 +45,6 @@ void main() {
       // Check Cases Need Your Help
       expect(find.text(AppStrings.casesNeedYourHelp), findsOneWidget);
       expect(find.text(AppStrings.donateNow), findsOneWidget);
-
-      // Check Bottom Nav Bar items
-      expect(find.text(AppStrings.navHome), findsOneWidget);
     });
 
     testWidgets('DoctorCard displays rating, distance, years experience, and triggers callbacks',

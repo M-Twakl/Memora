@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_nav_bar/google_nav_bar.dart';
 import '../../core/constants/app_assets.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/theme/app_colors.dart';
@@ -17,7 +18,8 @@ class NavigationTabItem {
   final int badgeCount;
 }
 
-/// Floating animated bottom navigation bar with animated pill expansion & transition.
+/// Floating animated bottom navigation bar built with GoogleNavBar (GNav).
+/// Matches Figma Frame 1:2578 / 1:2868 with rounded pill styling and drop shadow.
 class AnimatedBottomNavigationBar extends StatelessWidget {
   const AnimatedBottomNavigationBar({
     super.key,
@@ -55,99 +57,72 @@ class AnimatedBottomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      height: 72,
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.circular(28),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.06),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
+            color: AppColors.primary.withValues(alpha: 0.12),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
           ),
         ],
       ),
-      child: SafeArea(
-        top: false,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: List.generate(items.length, (index) {
-            final isSelected = index == currentIndex;
-            final item = items[index];
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      child: GNav(
+        selectedIndex: currentIndex,
+        onTabChange: onTap,
+        haptic: true,
+        tabBackgroundColor: AppColors.primarySoft,
+        activeColor: AppColors.primary,
+        color: AppColors.textSecondary,
+        tabBorderRadius: 20,
+        gap: 6,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOutCubic,
+        textStyle: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: AppColors.primary,
+        ),
+        tabs: List.generate(items.length, (index) {
+          final isSelected = index == currentIndex;
+          final item = items[index];
 
-            return InkWell(
-              onTap: () => onTap(index),
-              borderRadius: BorderRadius.circular(20),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOutCubic,
-                padding: EdgeInsets.symmetric(
-                  horizontal: isSelected ? 14 : 10,
-                  vertical: isSelected ? 8 : 10,
+          return GButton(
+            icon: Icons.circle, // Required by GButton API, overridden by leading
+            text: item.label,
+            leading: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                SvgPicture.asset(
+                  item.iconPath,
+                  width: 22,
+                  height: 22,
+                  colorFilter: ColorFilter.mode(
+                    isSelected ? AppColors.primary : AppColors.textSecondary,
+                    BlendMode.srcIn,
+                  ),
                 ),
-                decoration: BoxDecoration(
-                  color: isSelected ? AppColors.primarySoft : Colors.transparent,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        SvgPicture.asset(
-                          item.iconPath,
-                          width: 22,
-                          height: 22,
-                          colorFilter: ColorFilter.mode(
-                            isSelected ? AppColors.primary : AppColors.textSecondary,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                        if (!isSelected && item.badgeCount > 0)
-                          Positioned(
-                            top: -2,
-                            right: -2,
-                            child: Container(
-                              width: 8,
-                              height: 8,
-                              decoration: const BoxDecoration(
-                                color: AppColors.error,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    ClipRect(
-                      child: AnimatedSize(
-                        duration: const Duration(milliseconds: 300),
-                        curve: Curves.easeInOutCubic,
-                        child: SizedBox(
-                          width: isSelected ? null : 0,
-                          child: isSelected
-                              ? Padding(
-                                  padding: const EdgeInsets.only(left: 6),
-                                  child: Text(
-                                    item.label,
-                                    maxLines: 1,
-                                    style: const TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.primary,
-                                    ),
-                                  ),
-                                )
-                              : const SizedBox.shrink(),
-                        ),
+                if (!isSelected && item.badgeCount > 0)
+                  Positioned(
+                    top: -2,
+                    right: -2,
+                    child: Container(
+                      width: 7,
+                      height: 7,
+                      decoration: const BoxDecoration(
+                        color: AppColors.error,
+                        shape: BoxShape.circle,
                       ),
                     ),
-                  ],
-                ),
-              ),
-            );
-          }),
-        ),
+                  ),
+              ],
+            ),
+          );
+        }),
       ),
     );
   }

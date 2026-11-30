@@ -3,8 +3,8 @@ import 'features/find_doctor/presentation/views/find_doctor_view.dart';
 import 'features/home/presentation/views/home_view.dart';
 import 'shared/widgets/animated_bottom_navigation_bar.dart';
 
-/// Main application screen containing the animated bottom navigation bar.
-/// Other feature screens (Home, Find a Doctor, etc.) are contained within it.
+/// Main application screen containing the floating animated bottom navigation bar.
+/// Screen content extends full-screen underneath the floating bar.
 class MainScreen extends StatefulWidget {
   const MainScreen({
     super.key,
@@ -41,7 +41,7 @@ class _MainScreenState extends State<MainScreen> {
 
   List<Widget> _buildDefaultChildren() {
     return const [
-      HomeView(showBottomNav: false),
+      HomeView(),
       FindDoctorView(showBackButton: false),
       _PlaceholderTab(title: 'Chat'),
       _PlaceholderTab(title: 'Donation'),
@@ -52,15 +52,30 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     final screens = widget.children ?? _buildDefaultChildren();
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex.clamp(0, screens.length - 1),
-        children: screens,
-      ),
-      bottomNavigationBar: AnimatedBottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: _onTabTapped,
+      resizeToAvoidBottomInset: false,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          // 1. Full-screen screen content (extends behind and underneath the floating bar)
+          IndexedStack(
+            index: _currentIndex.clamp(0, screens.length - 1),
+            children: screens,
+          ),
+
+          // 2. Floating navigation bar on top
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: bottomInset > 0 ? bottomInset + 8 : 16,
+            child: AnimatedBottomNavigationBar(
+              currentIndex: _currentIndex,
+              onTap: _onTabTapped,
+            ),
+          ),
+        ],
       ),
     );
   }

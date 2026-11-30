@@ -7,7 +7,6 @@ import '../../domain/models/health_diary_item.dart';
 import '../../domain/models/user_profile_header.dart';
 import '../widgets/finish_questions_banner.dart';
 import '../widgets/health_diary_card_section.dart';
-import '../widgets/home_bottom_navigation_bar.dart';
 import '../widgets/home_header_section.dart';
 
 /// Offline Error State View matching Figma Frame 1:2194 (393 x 852).
@@ -179,10 +178,6 @@ class HomeOfflineView extends StatelessWidget {
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: HomeBottomNavigationBar(
-        currentIndex: 0,
-        onTap: (_) {},
       ),
     );
   }

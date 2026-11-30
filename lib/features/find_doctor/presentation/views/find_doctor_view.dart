@@ -179,11 +179,11 @@ class _FindDoctorViewState extends State<FindDoctorView> {
                   ),
                 ),
 
-              // 5. Floating Bottom Doctor Slider
+              // 5. Floating Bottom Doctor Slider (sits above floating nav bar when in main screen)
               Positioned(
                 left: 0,
                 right: 0,
-                bottom: 16,
+                bottom: MediaQuery.paddingOf(context).bottom + (widget.showBackButton ? 16.0 : 92.0),
                 child: DoctorMapSlider(
                   doctors: _doctors,
                   currentIndex: _selectedIndex,

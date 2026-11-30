@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../domain/models/user_profile_header.dart';
-import '../widgets/home_bottom_navigation_bar.dart';
 import '../widgets/home_header_section.dart';
 import '../widgets/home_shimmer_skeleton.dart';
 
@@ -39,10 +38,6 @@ class HomeLoadingView extends StatelessWidget {
             ),
           ],
         ),
-      ),
-      bottomNavigationBar: HomeBottomNavigationBar(
-        currentIndex: 0,
-        onTap: (_) {},
       ),
     );
   }
