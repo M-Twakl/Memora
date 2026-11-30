@@ -63,6 +63,8 @@ abstract class AppAssets {
   static const String icNavDonation = '$iconsPath/ic_nav_donation.svg';
   static const String icNavProfile = '$iconsPath/ic_nav_profile.svg';
   static const String donationSamplePost = '$imagesPath/donation_sample_post.png';
+  static const String donationYoussefPost = '$imagesPath/donation_youssef_post.png';
+  static const String donationAliPost = '$imagesPath/donation_ali_post.png';
 
   // Doctor Details Section (Figma Frame 1:2124)
   static const String icHeart = '$iconsPath/ic_heart.svg';

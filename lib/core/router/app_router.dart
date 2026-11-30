@@ -179,6 +179,10 @@ class AppRouter {
         },
       ),
       GoRoute(
+        path: AppRoutes.donation,
+        builder: (context, state) => const MainScreen(initialIndex: 3),
+      ),
+      GoRoute(
         path: AppRoutes.main,
         builder: (context, state) => const MainScreen(),
       ),

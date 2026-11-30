@@ -228,7 +228,9 @@ class _HomeViewState extends State<HomeView> {
                   // Cases Need Your Help
                   CasesNeedHelpSection(
                     caseItem: donationCase,
-                    onDonateNow: widget.onDonateNowTap,
+                    onSeeAll: () => context.push(AppRoutes.donation),
+                    onDonateNow: widget.onDonateNowTap ??
+                        () => context.push(AppRoutes.donation),
                   ),
                 ],
               ),

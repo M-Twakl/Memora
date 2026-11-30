@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'features/chat/presentation/views/chats_list_view.dart';
+import 'features/donation/presentation/views/donation_view.dart';
 import 'features/find_doctor/presentation/views/find_doctor_view.dart';
 import 'features/home/presentation/views/home_view.dart';
 import 'shared/widgets/animated_bottom_navigation_bar.dart';
@@ -48,7 +49,10 @@ class _MainScreenState extends State<MainScreen> {
         showBackButton: false,
         onBackPressed: () => _onTabTapped(0),
       ),
-      const _PlaceholderTab(title: 'Donation'),
+      DonationView(
+        showBackButton: false,
+        onBackPressed: () => _onTabTapped(0),
+      ),
       const _PlaceholderTab(title: 'Profile'),
     ];
   }

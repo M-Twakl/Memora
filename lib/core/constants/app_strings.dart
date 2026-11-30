@@ -429,4 +429,9 @@ abstract class AppStrings {
   static const String typeAMessage = 'Type a message...';
   static const String online = 'Online';
   static const String offline = 'Offline';
+
+  // Donation Screen (Figma Frame 1:2784)
+  static const String donation = 'Donation';
+  static const String savedToBookmarks = 'Saved to bookmarks';
+  static const String removedFromBookmarks = 'Removed from bookmarks';
 }
