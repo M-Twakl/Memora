@@ -25,9 +25,11 @@ import 'package:memora/features/auth/presentation/shared/views/auth_done_view.da
 import 'package:memora/features/auth/presentation/verification/views/verify_code_view.dart';
 import 'package:memora/features/onboarding/presentation/views/onboarding_view.dart';
 import 'package:memora/features/splash/presentation/views/splash_view.dart';
-import 'package:memora/features/home/presentation/views/home_view.dart';
 import 'package:memora/features/home/presentation/views/home_loading_view.dart';
 import 'package:memora/features/home/presentation/views/home_offline_view.dart';
+import 'package:memora/features/doctor_details/domain/models/doctor_details_model.dart';
+import 'package:memora/features/doctor_details/presentation/views/doctor_details_view.dart';
+import 'package:memora/main_screen.dart';
 
 /// Top-level GoRouter instance configuration.
 class AppRouter {
@@ -157,7 +159,15 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const HomeView(),
+        builder: (context, state) => const MainScreen(initialIndex: 0),
+      ),
+      GoRoute(
+        path: AppRoutes.findDoctor,
+        builder: (context, state) => const MainScreen(initialIndex: 1),
+      ),
+      GoRoute(
+        path: AppRoutes.main,
+        builder: (context, state) => const MainScreen(),
       ),
       GoRoute(
         path: AppRoutes.homeLoading,
@@ -166,6 +176,13 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.homeOffline,
         builder: (context, state) => const HomeOfflineView(),
+      ),
+      GoRoute(
+        path: AppRoutes.doctorDetails,
+        builder: (context, state) {
+          final doctor = state.extra as DoctorDetailsModel?;
+          return DoctorDetailsView(doctor: doctor);
+        },
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

@@ -5,10 +5,13 @@ abstract class AppColors {
   // Brand Colors
   static const Color primaryBlue = Color(0xFF047DF2);
   static const Color primary = primaryBlue;
+  static const Color primaryDark = Color(0xFF0347C4);
   static const Color primarySoft = Color(0xFFE5F2FE);
   static const Color darkBlue = Color(0xFF0347C4);
   static const Color lightBlue = Color(0xFF81BEF9);
   static const Color accentPink = Color(0xFFD20B68);
+  static const Color accent = primaryBlue;
+  static const Color warning = Color(0xFFFFB800);
 
   // Backgrounds & Surface
   static const Color splashBackground = Color(0xFFFEFEFE);

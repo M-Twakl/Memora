@@ -409,4 +409,17 @@ abstract class AppStrings {
       'You appear to be offline. Connect to Wi-Fi or mobile data, then try again.';
   static const String offlineFooterNotice =
       'Records and doctor recommendations aren’t available until your connection is restored.';
+
+  // Doctor Details Screen (Figma Frame 1:2124)
+  static const String doctorProfile = 'Doctor Profile';
+  static const String about = 'About';
+  static const String onlineAvailability = 'Online Availability';
+  static const String availableNow = 'Available now';
+  static const String clinicAddress = 'Clinic Address';
+  static const String available = 'Available';
+  static const String unavailable = 'Unavailable';
+  static const String callNow = 'Call Now';
+
+  // Find a Doctor Screen (Figma Frame 1:2572)
+  static const String findDoctor = 'Find a doctor';
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../domain/models/doctor_card_item.dart';
@@ -9,9 +11,9 @@ import '../widgets/cases_need_help_section.dart';
 import '../widgets/doctor_horizontal_list_section.dart';
 import '../widgets/finish_questions_banner.dart';
 import '../widgets/health_diary_card_section.dart';
-import '../widgets/home_bottom_navigation_bar.dart';
 import '../widgets/home_header_section.dart';
 import '../widgets/medical_categories_section.dart';
+import '../../../../shared/widgets/animated_bottom_navigation_bar.dart';
 
 /// Main Home Dashboard Screen matching Figma Frame 1:2868 (390 x 2205).
 class HomeView extends StatefulWidget {
@@ -32,7 +34,10 @@ class HomeView extends StatefulWidget {
     this.onQrTap,
     this.onNotificationTap,
     this.onProfileTap,
+    this.showBottomNav = true,
   });
+
+  final bool showBottomNav;
 
   final UserProfileHeader? profile;
   final HealthDiaryItem? healthDiary;
@@ -177,7 +182,8 @@ class _HomeViewState extends State<HomeView> {
                   DoctorHorizontalListSection(
                     title: AppStrings.lastVisitedDoctors,
                     doctors: lastVisited,
-                    onDoctorSelected: widget.onDoctorSelected,
+                    onDoctorSelected: widget.onDoctorSelected ??
+                        (doctor) => context.push(AppRoutes.doctorDetails),
                     onDoctorChat: widget.onDoctorChat,
                   ),
                   const SizedBox(height: 24),
@@ -186,7 +192,8 @@ class _HomeViewState extends State<HomeView> {
                   DoctorHorizontalListSection(
                     title: AppStrings.onlineDoctors,
                     doctors: onlineDocs,
-                    onDoctorSelected: widget.onDoctorSelected,
+                    onDoctorSelected: widget.onDoctorSelected ??
+                        (doctor) => context.push(AppRoutes.doctorDetails),
                     onDoctorChat: widget.onDoctorChat,
                   ),
                   const SizedBox(height: 24),
@@ -195,7 +202,8 @@ class _HomeViewState extends State<HomeView> {
                   DoctorHorizontalListSection(
                     title: AppStrings.doctorsNearYou,
                     doctors: nearDocs,
-                    onDoctorSelected: widget.onDoctorSelected,
+                    onDoctorSelected: widget.onDoctorSelected ??
+                        (doctor) => context.push(AppRoutes.doctorDetails),
                     onDoctorChat: widget.onDoctorChat,
                   ),
                   const SizedBox(height: 28),
@@ -211,14 +219,19 @@ class _HomeViewState extends State<HomeView> {
           ],
         ),
       ),
-      bottomNavigationBar: HomeBottomNavigationBar(
-        currentIndex: _currentNavIndex,
-        onTap: (index) {
-          setState(() {
-            _currentNavIndex = index;
-          });
-        },
-      ),
+      bottomNavigationBar: widget.showBottomNav
+          ? AnimatedBottomNavigationBar(
+              currentIndex: _currentNavIndex,
+              onTap: (index) {
+                setState(() {
+                  _currentNavIndex = index;
+                });
+                if (index == 1) {
+                  context.push(AppRoutes.findDoctor);
+                }
+              },
+            )
+          : null,
     );
   }
 }

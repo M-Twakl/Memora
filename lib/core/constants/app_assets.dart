@@ -64,6 +64,17 @@ abstract class AppAssets {
   static const String icNavProfile = '$iconsPath/ic_nav_profile.svg';
   static const String donationSamplePost = '$imagesPath/donation_sample_post.png';
 
+  // Doctor Details Section (Figma Frame 1:2124)
+  static const String icHeart = '$iconsPath/ic_heart.svg';
+  static const String doctorSarahProfile = '$imagesPath/doctor_sarah_profile.png';
+
+  // Find a Doctor Section (Figma Frame 1:2572)
+  static const String findDoctorMapBg = '$imagesPath/find_doctor_map_bg.png';
+  static const String doctorAhmedHassan = '$imagesPath/doctor_ahmed_hassan.png';
+  static const String doctorLailaFathy = '$imagesPath/doctor_laila_fathy.png';
+  static const String icDoctorPin = '$iconsPath/ic_doctor_pin.svg';
+  static const String icMyLocation = '$iconsPath/ic_my_location.svg';
+
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';
   static const String onboardingIllustration2 = '$svgsPath/onboarding_illustration_2.svg';
