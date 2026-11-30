@@ -33,49 +33,52 @@ class ChatsListView extends StatelessWidget {
         children: [
           // 1. Top Header Bar (Matching Record title bar in Figma Frame 1:2779)
           Container(
-            padding: EdgeInsets.only(
+            height: 48,
+            margin: EdgeInsets.only(
               top: topPadding > 0 ? topPadding + 8 : 16,
-              left: 16,
-              right: 16,
               bottom: 12,
             ),
-            child: Row(
+            child: Stack(
+              alignment: Alignment.center,
               children: [
-                if (showBackButton && (canPop || onBackPressed != null)) ...[
-                  GestureDetector(
-                    onTap: () {
-                      if (onBackPressed != null) {
-                        onBackPressed!();
-                      } else if (canPop) {
-                        context.pop();
-                      }
-                    },
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        color: Colors.transparent,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.arrow_back_ios_new_rounded,
-                        size: 20,
-                        color: AppColors.textOnboardingDark,
+                const Center(
+                  child: Text(
+                    AppStrings.chats,
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textOnboardingDark,
+                      letterSpacing: -0.2,
+                    ),
+                  ),
+                ),
+                if (showBackButton && (canPop || onBackPressed != null))
+                  Positioned(
+                    left: 16,
+                    child: GestureDetector(
+                      onTap: () {
+                        if (onBackPressed != null) {
+                          onBackPressed!();
+                        } else if (canPop) {
+                          context.pop();
+                        }
+                      },
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(
+                          color: Colors.transparent,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back_ios_new_rounded,
+                          size: 20,
+                          color: AppColors.textOnboardingDark,
+                        ),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                ],
-                const Text(
-                  AppStrings.chats,
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textOnboardingDark,
-                    letterSpacing: -0.2,
-                  ),
-                ),
               ],
             ),
           ),
