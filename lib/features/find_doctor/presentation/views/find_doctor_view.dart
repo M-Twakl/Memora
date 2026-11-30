@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_assets.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../chat/domain/models/chat_conversation_model.dart';
 import '../../domain/models/map_doctor_item.dart';
 import '../widgets/doctor_map_pin.dart';
 import '../widgets/doctor_map_slider.dart';
@@ -188,6 +191,19 @@ class _FindDoctorViewState extends State<FindDoctorView> {
                   doctors: _doctors,
                   currentIndex: _selectedIndex,
                   onDoctorSelected: _onDoctorSelected,
+                  onViewProfile: (doctor) => context.push(AppRoutes.doctorDetails),
+                  onChat: (doctor) {
+                    final conversation = ChatConversation(
+                      id: 'conv_${doctor.id}',
+                      doctorId: doctor.id,
+                      doctorName: doctor.name,
+                      doctorImage: doctor.assetImagePath ?? AppAssets.doctorSarahProfile,
+                      lastMessage: 'Typing...',
+                      lastMessageTime: '18:23',
+                      isOnline: true,
+                    );
+                    context.push(AppRoutes.chatDetail, extra: conversation);
+                  },
                 ),
               ),
             ],

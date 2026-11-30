@@ -75,6 +75,16 @@ abstract class AppAssets {
   static const String icDoctorPin = '$iconsPath/ic_doctor_pin.svg';
   static const String icMyLocation = '$iconsPath/ic_my_location.svg';
 
+  // Chat Section (Figma Frames 1:2673 & 1:2618)
+  static const String icPhoneCall = '$iconsPath/ic_phone_call.svg';
+  static const String icVideoCall = '$iconsPath/ic_video_call.svg';
+  static const String icMic = '$iconsPath/ic_mic.svg';
+  static const String icChatPin = '$iconsPath/ic_chat_pin.svg';
+  static const String icSendMessage = '$iconsPath/ic_send_message.svg';
+  static const String doctorAsmaaAli = '$imagesPath/doctor_asmaa_ali.png';
+  static const String doctorMaiOmar = '$imagesPath/doctor_mai_omar.png';
+  static const String doctorYoussefNabil = '$imagesPath/doctor_youssef_nabil.png';
+
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';
   static const String onboardingIllustration2 = '$svgsPath/onboarding_illustration_2.svg';

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/app_strings.dart';
+import 'package:memora/core/constants/app_assets.dart';
+import 'package:memora/core/constants/app_strings.dart';
+import 'package:memora/features/chat/domain/models/chat_conversation_model.dart';
 import '../../domain/models/doctor_card_item.dart';
 import '../../domain/models/donation_case_item.dart';
 import '../../domain/models/health_diary_item.dart';
@@ -128,6 +130,23 @@ class _HomeViewState extends State<HomeView> {
           posterImagePath: 'assets/images/donation_sample_post.png',
         );
 
+    void handleChat(DoctorCardItem doctor) {
+      if (widget.onDoctorChat != null) {
+        widget.onDoctorChat!(doctor);
+      } else {
+        final conversation = ChatConversation(
+          id: 'conv_${doctor.id}',
+          doctorId: doctor.id,
+          doctorName: doctor.name,
+          doctorImage: doctor.avatarUrl ?? AppAssets.doctorSarahProfile,
+          lastMessage: 'Typing...',
+          lastMessageTime: '18:23',
+          isOnline: doctor.isOnline,
+        );
+        context.push(AppRoutes.chatDetail, extra: conversation);
+      }
+    }
+
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -182,7 +201,7 @@ class _HomeViewState extends State<HomeView> {
                     doctors: lastVisited,
                     onDoctorSelected: widget.onDoctorSelected ??
                         (doctor) => context.push(AppRoutes.doctorDetails),
-                    onDoctorChat: widget.onDoctorChat,
+                    onDoctorChat: handleChat,
                   ),
                   const SizedBox(height: 24),
 
@@ -192,7 +211,7 @@ class _HomeViewState extends State<HomeView> {
                     doctors: onlineDocs,
                     onDoctorSelected: widget.onDoctorSelected ??
                         (doctor) => context.push(AppRoutes.doctorDetails),
-                    onDoctorChat: widget.onDoctorChat,
+                    onDoctorChat: handleChat,
                   ),
                   const SizedBox(height: 24),
 
@@ -202,7 +221,7 @@ class _HomeViewState extends State<HomeView> {
                     doctors: nearDocs,
                     onDoctorSelected: widget.onDoctorSelected ??
                         (doctor) => context.push(AppRoutes.doctorDetails),
-                    onDoctorChat: widget.onDoctorChat,
+                    onDoctorChat: handleChat,
                   ),
                   const SizedBox(height: 28),
 

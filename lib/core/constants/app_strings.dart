@@ -422,4 +422,11 @@ abstract class AppStrings {
 
   // Find a Doctor Screen (Figma Frame 1:2572)
   static const String findDoctor = 'Find a doctor';
+
+  // Chat Feature (Figma Frames 1:2673 & 1:2618)
+  static const String chats = 'Chats';
+  static const String typing = 'Typing...';
+  static const String typeAMessage = 'Type a message...';
+  static const String online = 'Online';
+  static const String offline = 'Offline';
 }

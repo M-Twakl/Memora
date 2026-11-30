@@ -29,5 +29,7 @@ abstract class AppRoutes {
   static const String homeOffline = '/home-offline';
   static const String doctorDetails = '/doctor-details';
   static const String findDoctor = '/find-doctor';
+  static const String chats = '/chats';
+  static const String chatDetail = '/chat-detail';
   static const String main = '/main';
 }

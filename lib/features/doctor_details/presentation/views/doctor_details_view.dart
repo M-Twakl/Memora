@@ -3,7 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../chat/domain/models/chat_conversation_model.dart';
 import '../../domain/models/doctor_details_model.dart';
 import '../widgets/doctor_about_section.dart';
 import '../widgets/doctor_availability_section.dart';
@@ -234,7 +236,19 @@ class _DoctorDetailsViewState extends State<DoctorDetailsView> {
             // Fixed Bottom Action Bar
             DoctorBottomActionBar(
               onCallNow: widget.onCallNow,
-              onChat: widget.onChat,
+              onChat: widget.onChat ??
+                  () {
+                    final conversation = ChatConversation(
+                      id: 'conv_${doctor.id}',
+                      doctorId: doctor.id,
+                      doctorName: doctor.name,
+                      doctorImage: doctor.assetImagePath ?? AppAssets.doctorSarahProfile,
+                      lastMessage: 'Typing...',
+                      lastMessageTime: '18:23',
+                      isOnline: doctor.isOnline,
+                    );
+                    context.push(AppRoutes.chatDetail, extra: conversation);
+                  },
             ),
           ],
         ),

@@ -29,6 +29,8 @@ import 'package:memora/features/home/presentation/views/home_loading_view.dart';
 import 'package:memora/features/home/presentation/views/home_offline_view.dart';
 import 'package:memora/features/doctor_details/domain/models/doctor_details_model.dart';
 import 'package:memora/features/doctor_details/presentation/views/doctor_details_view.dart';
+import 'package:memora/features/chat/domain/models/chat_conversation_model.dart';
+import 'package:memora/features/chat/presentation/views/chat_detail_view.dart';
 import 'package:memora/main_screen.dart';
 
 /// Top-level GoRouter instance configuration.
@@ -164,6 +166,17 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.findDoctor,
         builder: (context, state) => const MainScreen(initialIndex: 1),
+      ),
+      GoRoute(
+        path: AppRoutes.chats,
+        builder: (context, state) => const MainScreen(initialIndex: 2),
+      ),
+      GoRoute(
+        path: AppRoutes.chatDetail,
+        builder: (context, state) {
+          final conversation = state.extra as ChatConversation?;
+          return ChatDetailView(conversation: conversation);
+        },
       ),
       GoRoute(
         path: AppRoutes.main,
