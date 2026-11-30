@@ -156,9 +156,15 @@ class _HomeViewState extends State<HomeView> {
             // Blue Header
             HomeHeaderSection(
               profile: profile,
-              onQrTap: widget.onQrTap,
+              onQrTap: widget.onQrTap ??
+                  () {
+                    context.push(AppRoutes.patientQr);
+                  },
               onNotificationTap: widget.onNotificationTap,
-              onProfileTap: widget.onProfileTap,
+              onProfileTap: widget.onProfileTap ??
+                  () {
+                    context.push(AppRoutes.profile);
+                  },
             ),
 
             // Scrollable Content

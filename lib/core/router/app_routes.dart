@@ -32,5 +32,7 @@ abstract class AppRoutes {
   static const String chats = '/chats';
   static const String chatDetail = '/chat-detail';
   static const String donation = '/donation';
+  static const String profile = '/profile';
+  static const String patientQr = '/patient-qr';
   static const String main = '/main';
 }

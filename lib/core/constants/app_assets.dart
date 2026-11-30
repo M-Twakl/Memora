@@ -87,6 +87,18 @@ abstract class AppAssets {
   static const String doctorMaiOmar = '$imagesPath/doctor_mai_omar.png';
   static const String doctorYoussefNabil = '$imagesPath/doctor_youssef_nabil.png';
 
+  // Profile & Patient QR Section (Figma Frames 1:2314 & 1:2289)
+  static const String icEditProfile = '$iconsPath/ic_edit_profile.svg';
+  static const String icMedicalHistory = '$iconsPath/ic_medical_history.svg';
+  static const String icTrash = '$iconsPath/ic_trash.svg';
+  static const String icLanguages = '$iconsPath/ic_languages.svg';
+  static const String icDarkMode = '$iconsPath/ic_dark_mode.svg';
+  static const String icFaq = '$iconsPath/ic_faq.svg';
+  static const String icReportProblem = '$iconsPath/ic_report_problem.svg';
+  static const String icTerms = '$iconsPath/ic_terms.svg';
+  static const String icLogout = '$iconsPath/ic_logout.svg';
+  static const String patientQrCode = '$iconsPath/patient_qr_code.svg';
+
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';
   static const String onboardingIllustration2 = '$svgsPath/onboarding_illustration_2.svg';

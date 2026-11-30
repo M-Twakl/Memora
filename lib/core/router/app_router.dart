@@ -31,6 +31,7 @@ import 'package:memora/features/doctor_details/domain/models/doctor_details_mode
 import 'package:memora/features/doctor_details/presentation/views/doctor_details_view.dart';
 import 'package:memora/features/chat/domain/models/chat_conversation_model.dart';
 import 'package:memora/features/chat/presentation/views/chat_detail_view.dart';
+import 'package:memora/features/profile/presentation/views/patient_qr_view.dart';
 import 'package:memora/main_screen.dart';
 
 /// Top-level GoRouter instance configuration.
@@ -181,6 +182,14 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.donation,
         builder: (context, state) => const MainScreen(initialIndex: 3),
+      ),
+      GoRoute(
+        path: AppRoutes.profile,
+        builder: (context, state) => const MainScreen(initialIndex: 4),
+      ),
+      GoRoute(
+        path: AppRoutes.patientQr,
+        builder: (context, state) => const PatientQrView(),
       ),
       GoRoute(
         path: AppRoutes.main,

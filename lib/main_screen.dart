@@ -3,6 +3,7 @@ import 'features/chat/presentation/views/chats_list_view.dart';
 import 'features/donation/presentation/views/donation_view.dart';
 import 'features/find_doctor/presentation/views/find_doctor_view.dart';
 import 'features/home/presentation/views/home_view.dart';
+import 'features/profile/presentation/views/profile_view.dart';
 import 'shared/widgets/animated_bottom_navigation_bar.dart';
 
 /// Main application screen containing the floating animated bottom navigation bar.
@@ -53,7 +54,10 @@ class _MainScreenState extends State<MainScreen> {
         showBackButton: false,
         onBackPressed: () => _onTabTapped(0),
       ),
-      const _PlaceholderTab(title: 'Profile'),
+      ProfileView(
+        showBackButton: false,
+        onBackTap: () => _onTabTapped(0),
+      ),
     ];
   }
 
@@ -84,27 +88,6 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _PlaceholderTab extends StatelessWidget {
-  const _PlaceholderTab({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          '$title Coming Soon',
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
       ),
     );
   }

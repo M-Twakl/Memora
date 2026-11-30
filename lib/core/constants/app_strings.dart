@@ -434,4 +434,33 @@ abstract class AppStrings {
   static const String donation = 'Donation';
   static const String savedToBookmarks = 'Saved to bookmarks';
   static const String removedFromBookmarks = 'Removed from bookmarks';
+
+  // Profile & Patient QR (Figma Frames 1:2314 & 1:2289)
+  static const String profile = 'Profile';
+  static const String defaultProfileUserName = 'Noah Hassan';
+  static const String editProfile = 'Edit Profile';
+  static const String medicalHistory = 'Medical History';
+  static const String accountInformation = 'Account Information';
+  static const String changePassword = 'Change Password';
+  static const String deleteAccount = 'Delete Account';
+  static const String notifications = 'Notifications';
+  static const String language = 'Language';
+  static const String darkMode = 'Dark Mode';
+  static const String locationSettings = 'Location Settings';
+  static const String privacySettings = 'Privacy Settings';
+  static const String contactUs = 'Contact Us';
+  static const String faqs = 'FAQs';
+  static const String reportAProblem = 'Report a Problem';
+  static const String privacyPolicy = 'Privacy Policy';
+  static const String termsAndConditions = 'Terms & Conditions';
+  static const String aboutUs = 'About Us';
+  static const String appVersion = 'App Version';
+  static const String defaultAppVersion = '1.0.0';
+  static const String logOut = 'log out';
+  static const String previewAsDoctor = 'Preview as doctor';
+  static const String previewAsDoctorSubtitle =
+      'A limited, read-only view of your record';
+  static const String patientQrNotice =
+      'For doctors who use the app. They scan it once and your shared record is linked to their account.';
+  static const String patientQr = 'Patient QR';
 }
