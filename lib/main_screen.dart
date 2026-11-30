@@ -54,10 +54,7 @@ class _MainScreenState extends State<MainScreen> {
         showBackButton: false,
         onBackPressed: () => _onTabTapped(0),
       ),
-      ProfileView(
-        showBackButton: false,
-        onBackTap: () => _onTabTapped(0),
-      ),
+      const ProfileView(),
     ];
   }
 

@@ -60,34 +60,11 @@ void main() {
       expect(find.text(AppStrings.logOut), findsOneWidget);
     });
 
-    testWidgets('does not show back button by default when showBackButton is false',
-        (tester) async {
-      await tester.pumpWidget(buildTestableWidget(const ProfileView(
-        showBackButton: false,
-      )));
+    testWidgets('does not show back button on profile screen', (tester) async {
+      await tester.pumpWidget(buildTestableWidget(const ProfileView()));
       await tester.pumpAndSettle();
 
       expect(find.byIcon(Icons.arrow_back_ios_new_rounded), findsNothing);
-    });
-
-    testWidgets('shows back button and triggers callback when showBackButton is true',
-        (tester) async {
-      bool backTapped = false;
-      await tester.pumpWidget(buildTestableWidget(ProfileView(
-        showBackButton: true,
-        onBackTap: () {
-          backTapped = true;
-        },
-      )));
-      await tester.pumpAndSettle();
-
-      final backButton = find.byIcon(Icons.arrow_back_ios_new_rounded);
-      expect(backButton, findsOneWidget);
-
-      await tester.tap(backButton);
-      await tester.pumpAndSettle();
-
-      expect(backTapped, isTrue);
     });
 
     testWidgets('triggers callbacks for menu item taps', (tester) async {

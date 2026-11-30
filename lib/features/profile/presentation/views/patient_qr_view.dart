@@ -58,12 +58,8 @@ class PatientQrView extends StatelessWidget {
               _buildDoctorPreviewCard(context),
               const SizedBox(height: 48),
 
-              // Large QR Code (256x256)
-              SvgPicture.asset(
-                AppAssets.patientQrCode,
-                width: 256,
-                height: 256,
-              ),
+              // Raised QR Code Card (256x256 with drop shadow)
+              _buildQrCodeCard(),
               const SizedBox(height: 16),
 
               // Avatar & Name Row (Frame 214)
@@ -140,6 +136,32 @@ class PatientQrView extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildQrCodeCard() {
+    return Container(
+      width: 256,
+      height: 256,
+      decoration: BoxDecoration(
+        color: const Color(0xFFFBFBFB),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: const [
+          BoxShadow(
+            color: Color.fromRGBO(0, 0, 0, 0.12),
+            blurRadius: 16,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Center(
+        child: SvgPicture.asset(
+          AppAssets.patientQrCode,
+          width: 224,
+          height: 224,
         ),
       ),
     );

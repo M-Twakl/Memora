@@ -17,8 +17,6 @@ class ProfileView extends StatelessWidget {
     this.avatarUrl,
     this.assetImagePath = AppAssets.doctorSarahProfile,
     this.appVersion = AppStrings.defaultAppVersion,
-    this.showBackButton = false,
-    this.onBackTap,
     this.onEditProfileTap,
     this.onDonationTap,
     this.onMedicalHistoryTap,
@@ -44,8 +42,6 @@ class ProfileView extends StatelessWidget {
   final String? avatarUrl;
   final String? assetImagePath;
   final String appVersion;
-  final bool showBackButton;
-  final VoidCallback? onBackTap;
   final VoidCallback? onEditProfileTap;
   final VoidCallback? onDonationTap;
   final VoidCallback? onMedicalHistoryTap;
@@ -76,17 +72,8 @@ class ProfileView extends StatelessWidget {
         backgroundColor: AppColors.scaffoldBackground,
         elevation: 0,
         scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
         centerTitle: true,
-        leading: showBackButton
-            ? IconButton(
-                icon: const Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  color: AppColors.primary,
-                  size: 20,
-                ),
-                onPressed: onBackTap ?? () => Navigator.maybePop(context),
-              )
-            : null,
         title: Text(
           AppStrings.profile,
           style: AppTextStyles.heading3.copyWith(
