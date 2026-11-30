@@ -1,10 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="memora"
+        android:label="Memora"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
+            android:label="Memora"
             android:exported="true"
             android:launchMode="singleTop"
             android:taskAffinity=""
