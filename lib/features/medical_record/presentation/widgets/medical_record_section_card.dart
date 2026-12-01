@@ -46,11 +46,7 @@ class MedicalRecordSectionCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     title,
-                    style: AppTextStyles.heading3.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textOnboardingDark,
-                    ),
+                    style: AppTextStyles.medicalRecordSectionTitle,
                   ),
                 ),
                 if (actionLabel != null && actionLabel!.isNotEmpty)
@@ -64,11 +60,7 @@ class MedicalRecordSectionCard extends StatelessWidget {
                       ),
                       child: Text(
                         actionLabel!,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: const Color(0xFF0A128D),
-                        ),
+                        style: AppTextStyles.medicalRecordActionLink,
                       ),
                     ),
                   ),
@@ -79,10 +71,7 @@ class MedicalRecordSectionCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               subtitle!,
-              style: AppTextStyles.bodySmall.copyWith(
-                fontSize: 12,
-                color: AppColors.textOnboardingDark,
-              ),
+              style: AppTextStyles.medicalRecordDetail,
             ),
           ],
           const SizedBox(height: 8),
@@ -120,9 +109,7 @@ class MedicalRecordStatusChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: AppTextStyles.bodySmall.copyWith(
-          fontSize: 11,
-          fontWeight: FontWeight.w500,
+        style: AppTextStyles.medicalRecordDetail.copyWith(
           color: textColor,
           height: 1.2,
         ),

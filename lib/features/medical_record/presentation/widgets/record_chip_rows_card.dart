@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/models/patient_medical_record_model.dart';
 import 'medical_record_section_card.dart';
@@ -31,6 +30,7 @@ class RecordChipRowsCard extends StatelessWidget {
       actionLabel: actionLabel,
       onActionTap: onActionTap,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (int i = 0; i < items.length; i++) ...[
             if (i > 0) const MedicalRecordDivider(),
@@ -59,11 +59,7 @@ class _RecordRowTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   item.title,
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.textOnboardingDark,
-                  ),
+                  style: AppTextStyles.medicalRecordRowTitle,
                 ),
               ),
               if (item.statusLabel != null && item.statusLabel!.isNotEmpty) ...[
@@ -79,10 +75,7 @@ class _RecordRowTile extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               detail,
-              style: AppTextStyles.bodySmall.copyWith(
-                fontSize: 12,
-                color: AppColors.textOnboardingDark,
-              ),
+              style: AppTextStyles.medicalRecordDetail,
             ),
           ],
         ],

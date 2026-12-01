@@ -66,11 +66,7 @@ class PatientIdentityHeaderCard extends StatelessWidget {
           // Full Name
           Text(
             record.patientName,
-            style: AppTextStyles.heading2.copyWith(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textOnboardingDark,
-            ),
+            style: AppTextStyles.medicalRecordPageTitle,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 2),
@@ -78,26 +74,17 @@ class PatientIdentityHeaderCard extends StatelessWidget {
           // Demographics / Medical IDs / Metadata
           Text(
             record.demographics,
-            style: AppTextStyles.bodySmall.copyWith(
-              fontSize: 12,
-              color: AppColors.textOnboardingDark,
-            ),
+            style: AppTextStyles.medicalRecordDetail,
             textAlign: TextAlign.center,
           ),
           Text(
             record.medicalIdentifiers,
-            style: AppTextStyles.bodySmall.copyWith(
-              fontSize: 12,
-              color: AppColors.textOnboardingDark,
-            ),
+            style: AppTextStyles.medicalRecordDetail,
             textAlign: TextAlign.center,
           ),
           Text(
             record.recordMetadata,
-            style: AppTextStyles.bodySmall.copyWith(
-              fontSize: 12,
-              color: AppColors.textOnboardingDark,
-            ),
+            style: AppTextStyles.medicalRecordDetail,
             textAlign: TextAlign.center,
           ),
 
@@ -120,9 +107,7 @@ class PatientIdentityHeaderCard extends StatelessWidget {
                 children: [
                   Text(
                     record.severeAllergyTitle!,
-                    style: AppTextStyles.bodySmall.copyWith(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+                    style: AppTextStyles.medicalRecordDetail.copyWith(
                       color: AppColors.errorRed,
                     ),
                   ),
@@ -130,8 +115,7 @@ class PatientIdentityHeaderCard extends StatelessWidget {
                       record.severeAllergyReaction!.isNotEmpty)
                     Text(
                       record.severeAllergyReaction!,
-                      style: AppTextStyles.bodySmall.copyWith(
-                        fontSize: 12,
+                      style: AppTextStyles.medicalRecordDetail.copyWith(
                         color: AppColors.errorRed,
                       ),
                     ),
@@ -146,23 +130,25 @@ class PatientIdentityHeaderCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
+                  flex: 108,
                   child: _QuickActionButton(
                     label: AppStrings.callAction,
                     isPrimary: false,
                     onTap: onCallTap,
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 4),
                 Expanded(
+                  flex: 108,
                   child: _QuickActionButton(
                     label: AppStrings.messageAction,
                     isPrimary: false,
                     onTap: onMessageTap,
                   ),
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 4),
                 Expanded(
-                  flex: 12,
+                  flex: 126,
                   child: _QuickActionButton(
                     label: AppStrings.newVisitAction,
                     isPrimary: true,
@@ -208,14 +194,14 @@ class _QuickActionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
+      height: 56,
       child: Material(
         color: isPrimary ? AppColors.primaryBlue : Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(40),
           side: isPrimary
               ? BorderSide.none
-              : const BorderSide(color: AppColors.primaryBlue, width: 1.2),
+              : const BorderSide(color: AppColors.primaryBlue, width: 1.5),
         ),
         child: InkWell(
           onTap: onTap,
@@ -224,12 +210,10 @@ class _QuickActionButton extends StatelessWidget {
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Text(
                   label,
-                  style: AppTextStyles.bodyLarge.copyWith(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
+                  style: AppTextStyles.medicalRecordButtonLabel.copyWith(
                     color: isPrimary
                         ? const Color(0xFFFDFDFD)
                         : AppColors.primaryBlue,

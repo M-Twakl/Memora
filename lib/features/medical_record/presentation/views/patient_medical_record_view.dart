@@ -130,11 +130,7 @@ class PatientMedicalRecordView extends StatelessWidget {
         ),
         title: Text(
           AppStrings.patientMedicalRecord,
-          style: AppTextStyles.heading2.copyWith(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textOnboardingDark,
-          ),
+          style: AppTextStyles.medicalRecordPageTitle,
         ),
       ),
       body: ListView(

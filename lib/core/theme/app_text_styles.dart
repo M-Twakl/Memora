@@ -232,4 +232,54 @@ abstract class AppTextStyles {
         color: AppColors.textOnboardingDark,
         height: 1.5,
       );
+
+  // Patient Medical Record Typography (Exact Alexandria from Figma 1:2797 & 1:2835)
+  static TextStyle get medicalRecordPageTitle => GoogleFonts.alexandria(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        color: AppColors.textOnboardingDark,
+      );
+
+  static TextStyle get medicalRecordSectionTitle => GoogleFonts.alexandria(
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+        color: AppColors.textOnboardingDark,
+      );
+
+  static TextStyle get medicalRecordVitalValue => GoogleFonts.alexandria(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        color: AppColors.textOnboardingDark,
+      );
+
+  static TextStyle get medicalRecordLabValue => GoogleFonts.alexandria(
+        fontSize: 20,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textOnboardingDark,
+      );
+
+  static TextStyle get medicalRecordRowTitle => GoogleFonts.alexandria(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textOnboardingDark,
+        height: 1.5,
+      );
+
+  static TextStyle get medicalRecordDetail => GoogleFonts.alexandria(
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        color: AppColors.textOnboardingDark,
+        height: 1.33,
+      );
+
+  static TextStyle get medicalRecordActionLink => GoogleFonts.alexandria(
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        color: const Color(0xFF0A128D),
+      );
+
+  static TextStyle get medicalRecordButtonLabel => GoogleFonts.alexandria(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+      );
 }

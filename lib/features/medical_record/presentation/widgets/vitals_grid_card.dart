@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/models/patient_medical_record_model.dart';
 import 'medical_record_section_card.dart';
@@ -66,14 +65,11 @@ class _VitalTile extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             item.label,
-            style: AppTextStyles.bodySmall.copyWith(
-              fontSize: 12,
-              color: AppColors.textOnboardingDark,
-            ),
+            style: AppTextStyles.medicalRecordDetail,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -87,19 +83,12 @@ class _VitalTile extends StatelessWidget {
               children: [
                 Text(
                   item.value,
-                  style: AppTextStyles.heading2.copyWith(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textOnboardingDark,
-                  ),
+                  style: AppTextStyles.medicalRecordVitalValue,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   item.unit,
-                  style: AppTextStyles.bodySmall.copyWith(
-                    fontSize: 12,
-                    color: AppColors.textOnboardingDark,
-                  ),
+                  style: AppTextStyles.medicalRecordDetail,
                 ),
               ],
             ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_strings.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../domain/models/patient_medical_record_model.dart';
 import 'medical_record_section_card.dart';
@@ -25,6 +24,7 @@ class ImagingStudiesCard extends StatelessWidget {
       actionLabel: AppStrings.seeAll,
       onActionTap: onSeeAllTap,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (int i = 0; i < studies.length; i++) ...[
             if (i > 0) const MedicalRecordDivider(),
@@ -35,27 +35,17 @@ class ImagingStudiesCard extends StatelessWidget {
                 children: [
                   Text(
                     studies[i].title,
-                    style: AppTextStyles.bodyLarge.copyWith(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w400,
-                      color: AppColors.textOnboardingDark,
-                    ),
+                    style: AppTextStyles.medicalRecordRowTitle,
                   ),
                   const SizedBox(height: 4),
                   Text(
                     studies[i].date,
-                    style: AppTextStyles.bodySmall.copyWith(
-                      fontSize: 12,
-                      color: AppColors.textOnboardingDark,
-                    ),
+                    style: AppTextStyles.medicalRecordDetail,
                   ),
                   const SizedBox(height: 4),
                   Text(
                     studies[i].summary,
-                    style: AppTextStyles.bodySmall.copyWith(
-                      fontSize: 12,
-                      color: AppColors.textOnboardingDark,
-                    ),
+                    style: AppTextStyles.medicalRecordDetail,
                   ),
                   const SizedBox(height: 8),
                   InkWell(
@@ -65,11 +55,7 @@ class ImagingStudiesCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Text(
                         AppStrings.viewReportAction,
-                        style: AppTextStyles.bodySmall.copyWith(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFF0A128D),
-                        ),
+                        style: AppTextStyles.medicalRecordActionLink,
                       ),
                     ),
                   ),

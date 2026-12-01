@@ -72,6 +72,32 @@ void main() {
       expect(find.text(AppStrings.seeAll), findsNWidgets(7));
       // Imaging 'View report' buttons
       expect(find.text(AppStrings.viewReportAction), findsNWidgets(6));
+
+      // Verify left alignment of Imaging & Studies entries matching section heading
+      final sectionHeadingDx =
+          tester.getTopLeft(find.text(AppStrings.imagingAndStudies)).dx;
+      final xrayTitleDx = tester.getTopLeft(find.text('X-ray · Chest')).dx;
+      final viewReportDx =
+          tester.getTopLeft(find.text(AppStrings.viewReportAction).first).dx;
+      expect(xrayTitleDx, equals(sectionHeadingDx));
+      expect(viewReportDx, equals(sectionHeadingDx));
+
+      // Verify Quick Action button sizes on 393px width are not squished
+      final callSize = tester.getSize(
+        find.ancestor(
+          of: find.text(AppStrings.callAction),
+          matching: find.byType(SizedBox),
+        ).first,
+      );
+      final messageSize = tester.getSize(
+        find.ancestor(
+          of: find.text(AppStrings.messageAction),
+          matching: find.byType(SizedBox),
+        ).first,
+      );
+      expect(callSize.width, greaterThan(80));
+      expect(messageSize.width, greaterThan(80));
+      expect(callSize.height, equals(56));
     });
 
     testWidgets('triggers quick action, section action, view report, and back callbacks',
