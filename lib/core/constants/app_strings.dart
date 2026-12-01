@@ -463,4 +463,25 @@ abstract class AppStrings {
   static const String patientQrNotice =
       'For doctors who use the app. They scan it once and your shared record is linked to their account.';
   static const String patientQr = 'Patient QR';
+
+  // Patient Medical Record (Figma Frames 1:2797 & 1:2835)
+  static const String patientMedicalRecord = 'Patient Medical Record';
+  static const String callAction = 'Call';
+  static const String messageAction = 'Message';
+  static const String newVisitAction = 'New visit';
+  static const String addAction = 'Add';
+  static const String viewReportAction = 'View report';
+  static const String latestVitals = 'Latest Vitals';
+  static const String allergiesTitle = 'Allergies';
+  static const String conditionsAndDiagnoses = 'Conditions & Diagnoses';
+  static const String currentMedications = 'Current Medications';
+  static const String labResultsTitle = 'Lab Results';
+  static const String imagingAndStudies = 'Imaging & Studies';
+  static const String surgicalHistory = 'Surgical History';
+  static const String familyAndHereditaryHistory = 'Family & Hereditary History';
+  static const String visitsAndHospitalizations = 'Visits & Hospitalizations';
+  static const String immunizationsTitle = 'Immunizations';
+  static const String lifestyleTitle = 'Lifestyle';
+  static const String contactsAndInsurance = 'Contacts & Insurance';
+  static const String doctorNotesTitle = 'Doctor Notes';
 }

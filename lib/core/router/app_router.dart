@@ -31,6 +31,7 @@ import 'package:memora/features/doctor_details/domain/models/doctor_details_mode
 import 'package:memora/features/doctor_details/presentation/views/doctor_details_view.dart';
 import 'package:memora/features/chat/domain/models/chat_conversation_model.dart';
 import 'package:memora/features/chat/presentation/views/chat_detail_view.dart';
+import 'package:memora/features/medical_record/presentation/views/patient_medical_record_view.dart';
 import 'package:memora/features/profile/presentation/views/patient_qr_view.dart';
 import 'package:memora/main_screen.dart';
 
@@ -190,6 +191,15 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.patientQr,
         builder: (context, state) => const PatientQrView(),
+      ),
+      GoRoute(
+        path: AppRoutes.patientMedicalRecord,
+        builder: (context, state) => const PatientMedicalRecordView(),
+      ),
+      GoRoute(
+        path: AppRoutes.doctorMedicalRecordPreview,
+        builder: (context, state) =>
+            const PatientMedicalRecordView(isDoctorView: true),
       ),
       GoRoute(
         path: AppRoutes.main,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/app_strings.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 
@@ -11,7 +13,7 @@ class PatientQrView extends StatelessWidget {
     super.key,
     this.userName = AppStrings.defaultProfileUserName,
     this.avatarUrl,
-    this.assetImagePath = AppAssets.doctorSarahProfile,
+    this.assetImagePath = AppAssets.patientNoah,
     this.onBackTap,
     this.onDoctorPreviewTap,
   });
@@ -79,7 +81,10 @@ class PatientQrView extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onDoctorPreviewTap,
+        onTap: onDoctorPreviewTap ??
+            () {
+              context.push(AppRoutes.doctorMedicalRecordPreview);
+            },
         borderRadius: BorderRadius.circular(20),
         child: Container(
           decoration: BoxDecoration(
@@ -206,7 +211,7 @@ class PatientQrView extends StatelessWidget {
 
   Widget _buildAvatarFallback() {
     return Image.asset(
-      assetImagePath ?? AppAssets.doctorSarahProfile,
+      assetImagePath ?? AppAssets.patientNoah,
       width: 32,
       height: 32,
       fit: BoxFit.cover,

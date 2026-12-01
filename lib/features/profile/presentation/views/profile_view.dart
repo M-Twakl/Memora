@@ -15,7 +15,7 @@ class ProfileView extends StatelessWidget {
     super.key,
     this.userName = AppStrings.defaultProfileUserName,
     this.avatarUrl,
-    this.assetImagePath = AppAssets.doctorSarahProfile,
+    this.assetImagePath = AppAssets.patientNoah,
     this.appVersion = AppStrings.defaultAppVersion,
     this.onEditProfileTap,
     this.onDonationTap,
@@ -123,7 +123,10 @@ class ProfileView extends StatelessWidget {
               ProfileMenuItem(
                 iconAsset: AppAssets.icMedicalHistory,
                 title: AppStrings.medicalHistory,
-                onTap: onMedicalHistoryTap,
+                onTap: onMedicalHistoryTap ??
+                    () {
+                      context.push(AppRoutes.patientMedicalRecord);
+                    },
               ),
             ],
           ),

@@ -34,5 +34,8 @@ abstract class AppRoutes {
   static const String donation = '/donation';
   static const String profile = '/profile';
   static const String patientQr = '/patient-qr';
+  static const String patientMedicalRecord = '/patient-medical-record';
+  static const String doctorMedicalRecordPreview =
+      '/doctor-medical-record-preview';
   static const String main = '/main';
 }

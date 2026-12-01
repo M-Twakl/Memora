@@ -98,6 +98,7 @@ abstract class AppAssets {
   static const String icTerms = '$iconsPath/ic_terms.svg';
   static const String icLogout = '$iconsPath/ic_logout.svg';
   static const String patientQrCode = '$iconsPath/patient_qr_code.svg';
+  static const String patientNoah = '$imagesPath/patient_noah.png';
 
   // Static Full Onboarding Illustrations
   static const String onboardingIllustration1 = '$svgsPath/onboarding_illustration_1.svg';

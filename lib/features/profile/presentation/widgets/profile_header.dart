@@ -10,7 +10,7 @@ class ProfileHeader extends StatelessWidget {
     super.key,
     this.userName = AppStrings.defaultProfileUserName,
     this.avatarUrl,
-    this.assetImagePath = AppAssets.doctorSarahProfile,
+    this.assetImagePath = AppAssets.patientNoah,
     this.onAvatarTap,
   });
 
@@ -64,7 +64,7 @@ class ProfileHeader extends StatelessWidget {
 
   Widget _buildFallbackImage() {
     return Image.asset(
-      assetImagePath ?? AppAssets.doctorSarahProfile,
+      assetImagePath ?? AppAssets.patientNoah,
       width: 100,
       height: 100,
       fit: BoxFit.cover,
